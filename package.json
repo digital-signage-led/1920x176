@@ -1,0 +1,12 @@
+{
+  "name": "1920x176",
+  "private": true,
+  "version": "1.0.0",
+  "description": "1920x176 digital signage boards and admin tools",
+  "scripts": {
+    "admin": "node scripts/admin-server.js",
+    "scaffold": "node scripts/scaffold-project.js",
+    "locations": "node scripts/build-locations.js",
+    "check-locks": "node scripts/check-locks.js"
+  }
+}

@@ -1,0 +1,685 @@
+{
+  "updatedAt": "2026-11-30",
+  "note": "既存案件の site-config から抽出。管理画面の地点プリセットに使う。",
+  "locations": [
+    {
+      "key": "1410012",
+      "label": "磯子区",
+      "address": "横浜市磯子区鳳町1番1号",
+      "alertArea": "神奈川県",
+      "moe": {
+        "point": "46106",
+        "fallbackPoint": "",
+        "pointName": "横浜",
+        "alertArea": "神奈川県",
+        "region": "03",
+        "prefecture": "46"
+      },
+      "jma": {
+        "amedasPoint": "46106",
+        "amedasSupplementPoint": "",
+        "forecastArea": "140000",
+        "forecastWeatherArea": "",
+        "forecastTempPoint": "",
+        "forecastLabel": "磯子区",
+        "warnArea": "140000",
+        "warnCity": "1410012",
+        "warnCityLabel": "磯子区"
+      },
+      "geo": {
+        "lat": 35.412494,
+        "lon": 139.636281
+      },
+      "sourceIds": [
+        "0001"
+      ]
+    },
+    {
+      "key": "2320300",
+      "label": "一宮市",
+      "address": "愛知県一宮市",
+      "alertArea": "愛知県",
+      "moe": {
+        "point": "51106",
+        "fallbackPoint": "",
+        "pointName": "名古屋",
+        "alertArea": "愛知県",
+        "region": "05",
+        "prefecture": "51"
+      },
+      "jma": {
+        "amedasPoint": "51011",
+        "amedasSupplementPoint": "51106",
+        "forecastArea": "230000",
+        "forecastWeatherArea": "230010",
+        "forecastTempPoint": "51106",
+        "forecastLabel": "一宮市",
+        "warnArea": "230000",
+        "warnCity": "2320300",
+        "warnCityLabel": "一宮市"
+      },
+      "geo": {
+        "lat": 35.304,
+        "lon": 136.803
+      },
+      "sourceIds": [
+        "0027"
+      ]
+    },
+    {
+      "key": "2620500",
+      "label": "宮津市",
+      "address": "京都府宮津市",
+      "alertArea": "京都府",
+      "moe": {
+        "point": "61076",
+        "fallbackPoint": "61111",
+        "pointName": "宮津",
+        "alertArea": "京都府",
+        "region": "06",
+        "prefecture": "61"
+      },
+      "jma": {
+        "amedasPoint": "61076",
+        "amedasSupplementPoint": "61111",
+        "forecastArea": "260000",
+        "forecastWeatherArea": "260020",
+        "forecastTempPoint": "",
+        "forecastLabel": "宮津市",
+        "warnArea": "260000",
+        "warnCity": "2620500",
+        "warnCityLabel": "宮津市"
+      },
+      "geo": {
+        "lat": 35.535557,
+        "lon": 135.195557
+      },
+      "sourceIds": [
+        "0017"
+      ]
+    },
+    {
+      "key": "4120100",
+      "label": "佐賀市",
+      "address": "佐賀県佐賀市中の小路2番5号",
+      "alertArea": "佐賀県",
+      "moe": {
+        "point": "85142",
+        "fallbackPoint": "",
+        "pointName": "佐賀",
+        "alertArea": "佐賀県",
+        "region": "09",
+        "prefecture": "85"
+      },
+      "jma": {
+        "amedasPoint": "85142",
+        "amedasSupplementPoint": "",
+        "forecastArea": "410000",
+        "forecastWeatherArea": "410010",
+        "forecastTempPoint": "",
+        "forecastLabel": "佐賀市",
+        "warnArea": "410000",
+        "warnCity": "4120100",
+        "warnCityLabel": "佐賀市"
+      },
+      "geo": {
+        "lat": 33.25349,
+        "lon": 130.29985
+      },
+      "sourceIds": [
+        "0014"
+      ]
+    },
+    {
+      "key": "2714000",
+      "label": "堺市",
+      "address": "〒587-0042 大阪府堺市美原区木材通3-1-8",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62091",
+        "fallbackPoint": "62078",
+        "pointName": "堺",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62091",
+        "amedasSupplementPoint": "62078",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "堺市",
+        "warnArea": "270000",
+        "warnCity": "2714000",
+        "warnCityLabel": "堺市"
+      },
+      "geo": {
+        "lat": 34.516922,
+        "lon": 135.57814
+      },
+      "sourceIds": [
+        "0022"
+      ]
+    },
+    {
+      "key": "2844200",
+      "label": "市川町",
+      "address": "兵庫県神崎郡市川町浅野地内",
+      "alertArea": "兵庫県",
+      "moe": {
+        "point": "63321",
+        "fallbackPoint": "63383",
+        "pointName": "福崎",
+        "alertArea": "兵庫県",
+        "region": "06",
+        "prefecture": "63"
+      },
+      "jma": {
+        "amedasPoint": "63321",
+        "amedasSupplementPoint": "63383",
+        "forecastArea": "280000",
+        "forecastWeatherArea": "280010",
+        "forecastTempPoint": "",
+        "forecastLabel": "市川町",
+        "warnArea": "280000",
+        "warnCity": "2844200",
+        "warnCityLabel": "市川町"
+      },
+      "geo": {
+        "lat": 35.006438,
+        "lon": 134.769452
+      },
+      "sourceIds": [
+        "0021"
+      ]
+    },
+    {
+      "key": "4034200",
+      "label": "篠栗町",
+      "address": "〒811-2411 福岡県糟屋郡篠栗町若杉779-18（クリーンパークわかすぎ敷地内）",
+      "alertArea": "福岡県",
+      "moe": {
+        "point": "82191",
+        "fallbackPoint": "82182",
+        "pointName": "太宰府",
+        "alertArea": "福岡県",
+        "region": "09",
+        "prefecture": "82"
+      },
+      "jma": {
+        "amedasPoint": "82191",
+        "amedasSupplementPoint": "82182",
+        "forecastArea": "400000",
+        "forecastWeatherArea": "400010",
+        "forecastTempPoint": "",
+        "forecastLabel": "篠栗町",
+        "warnArea": "400000",
+        "warnCity": "4034200",
+        "warnCityLabel": "篠栗町"
+      },
+      "geo": {
+        "lat": 33.6063,
+        "lon": 130.517
+      },
+      "sourceIds": [
+        "0015"
+      ]
+    },
+    {
+      "key": "2720900",
+      "label": "守口市",
+      "address": "大阪府守口市",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "守口市",
+        "warnArea": "270000",
+        "warnCity": "2720900",
+        "warnCityLabel": "守口市"
+      },
+      "geo": {
+        "lat": 34.7378,
+        "lon": 135.564
+      },
+      "sourceIds": [
+        "0024"
+      ]
+    },
+    {
+      "key": "2321900",
+      "label": "小牧市",
+      "address": "愛知県小牧市",
+      "alertArea": "愛知県",
+      "moe": {
+        "point": "51106",
+        "fallbackPoint": "",
+        "pointName": "名古屋",
+        "alertArea": "愛知県",
+        "region": "05",
+        "prefecture": "51"
+      },
+      "jma": {
+        "amedasPoint": "51106",
+        "amedasSupplementPoint": "",
+        "forecastArea": "230000",
+        "forecastWeatherArea": "230010",
+        "forecastTempPoint": "51106",
+        "forecastLabel": "小牧市",
+        "warnArea": "230000",
+        "warnCity": "2321900",
+        "warnCityLabel": "小牧市"
+      },
+      "geo": {
+        "lat": 35.291,
+        "lon": 136.912
+      },
+      "sourceIds": [
+        "0025"
+      ]
+    },
+    {
+      "key": "2722400",
+      "label": "摂津市",
+      "address": "大阪府摂津市西一津屋1-1",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "",
+        "forecastTempPoint": "",
+        "forecastLabel": "摂津市",
+        "warnArea": "270000",
+        "warnCity": "2722400",
+        "warnCityLabel": "摂津市"
+      },
+      "geo": {
+        "lat": 34.7786,
+        "lon": 135.5619
+      },
+      "sourceIds": [
+        "0002",
+        "0005",
+        "0006"
+      ]
+    },
+    {
+      "key": "2820800",
+      "label": "相生市",
+      "address": "兵庫県相生市 IHI相生工場内（詳細住所未確認）",
+      "alertArea": "兵庫県",
+      "moe": {
+        "point": "63366",
+        "fallbackPoint": "63383",
+        "pointName": "上郡",
+        "alertArea": "兵庫県",
+        "region": "06",
+        "prefecture": "63"
+      },
+      "jma": {
+        "amedasPoint": "63366",
+        "amedasSupplementPoint": "63383",
+        "forecastArea": "280000",
+        "forecastWeatherArea": "280010",
+        "forecastTempPoint": "63518",
+        "forecastLabel": "相生市",
+        "warnArea": "280000",
+        "warnCity": "2820800",
+        "warnCityLabel": "相生市"
+      },
+      "geo": {
+        "lat": 34.788158,
+        "lon": 134.455657
+      },
+      "sourceIds": [
+        "0020"
+      ]
+    },
+    {
+      "key": "2120600",
+      "label": "中津川市",
+      "address": "岐阜県中津川市",
+      "alertArea": "岐阜県",
+      "moe": {
+        "point": "52557",
+        "fallbackPoint": "51106",
+        "pointName": "中津川",
+        "alertArea": "岐阜県",
+        "region": "05",
+        "prefecture": "52"
+      },
+      "jma": {
+        "amedasPoint": "52557",
+        "amedasSupplementPoint": "51106",
+        "forecastArea": "210000",
+        "forecastWeatherArea": "",
+        "forecastTempPoint": "",
+        "forecastLabel": "中津川市",
+        "warnArea": "210000",
+        "warnCity": "2120600",
+        "warnCityLabel": "中津川市"
+      },
+      "geo": {
+        "lat": 35.4767,
+        "lon": 137.4867
+      },
+      "sourceIds": [
+        "0007"
+      ]
+    },
+    {
+      "key": "2936300",
+      "label": "田原本町",
+      "address": "奈良県磯城郡田原本町",
+      "alertArea": "奈良県",
+      "moe": {
+        "point": "64036",
+        "fallbackPoint": "",
+        "pointName": "奈良",
+        "alertArea": "奈良県",
+        "region": "07",
+        "prefecture": "64"
+      },
+      "jma": {
+        "amedasPoint": "64056",
+        "amedasSupplementPoint": "64036",
+        "forecastArea": "290000",
+        "forecastWeatherArea": "",
+        "forecastTempPoint": "",
+        "forecastLabel": "田原本町",
+        "warnArea": "290000",
+        "warnCity": "2936300",
+        "warnCityLabel": "田原本町"
+      },
+      "geo": {
+        "lat": 34.555,
+        "lon": 135.785
+      },
+      "sourceIds": [
+        "0004"
+      ]
+    },
+    {
+      "key": "2322200",
+      "label": "東海市",
+      "address": "愛知県東海市",
+      "alertArea": "愛知県",
+      "moe": {
+        "point": "51216",
+        "fallbackPoint": "51106",
+        "pointName": "大府",
+        "alertArea": "愛知県",
+        "region": "05",
+        "prefecture": "51"
+      },
+      "jma": {
+        "amedasPoint": "51216",
+        "amedasSupplementPoint": "51106",
+        "forecastArea": "230000",
+        "forecastWeatherArea": "230010",
+        "forecastTempPoint": "",
+        "forecastLabel": "東海市",
+        "warnArea": "230000",
+        "warnCity": "2322200",
+        "warnCityLabel": "東海市"
+      },
+      "geo": {
+        "lat": 34.995,
+        "lon": 136.9433
+      },
+      "sourceIds": [
+        "0008",
+        "0009",
+        "0018"
+      ]
+    },
+    {
+      "key": "2722700",
+      "label": "東大阪市",
+      "address": "大阪府東大阪市鴻池新田",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "東大阪市",
+        "warnArea": "270000",
+        "warnCity": "2722700",
+        "warnCityLabel": "東大阪市"
+      },
+      "geo": {
+        "lat": 34.699,
+        "lon": 135.606
+      },
+      "sourceIds": [
+        "0026"
+      ]
+    },
+    {
+      "key": "2621000",
+      "label": "八幡市",
+      "address": "京都府八幡市戸津水戸城301番地内",
+      "alertArea": "京都府",
+      "moe": {
+        "point": "61326",
+        "fallbackPoint": "61286",
+        "pointName": "京田辺",
+        "alertArea": "京都府",
+        "region": "06",
+        "prefecture": "61"
+      },
+      "jma": {
+        "amedasPoint": "61326",
+        "amedasSupplementPoint": "61286",
+        "forecastArea": "260000",
+        "forecastWeatherArea": "260010",
+        "forecastTempPoint": "",
+        "forecastLabel": "八幡市",
+        "warnArea": "260000",
+        "warnCity": "2621000",
+        "warnCityLabel": "八幡市"
+      },
+      "geo": {
+        "lat": 34.860348,
+        "lon": 135.718216
+      },
+      "sourceIds": [
+        "0019"
+      ]
+    },
+    {
+      "key": "2620200",
+      "label": "舞鶴市",
+      "address": "京都府舞鶴市上福井117番地",
+      "alertArea": "京都府",
+      "moe": {
+        "point": "61111",
+        "fallbackPoint": "",
+        "pointName": "舞鶴",
+        "alertArea": "京都府",
+        "region": "06",
+        "prefecture": "61"
+      },
+      "jma": {
+        "amedasPoint": "61111",
+        "amedasSupplementPoint": "",
+        "forecastArea": "260000",
+        "forecastWeatherArea": "260020",
+        "forecastTempPoint": "",
+        "forecastLabel": "舞鶴市",
+        "warnArea": "260000",
+        "warnCity": "2620200",
+        "warnCityLabel": "舞鶴市"
+      },
+      "geo": {
+        "lat": 35.445427,
+        "lon": 135.299683
+      },
+      "sourceIds": [
+        "0012"
+      ]
+    },
+    {
+      "key": "2721000",
+      "label": "枚方市",
+      "address": "大阪府枚方市",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62046",
+        "fallbackPoint": "62078",
+        "pointName": "枚方",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62046",
+        "amedasSupplementPoint": "62078",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "",
+        "forecastTempPoint": "",
+        "forecastLabel": "枚方市",
+        "warnArea": "270000",
+        "warnCity": "2721000",
+        "warnCityLabel": "枚方市"
+      },
+      "geo": {
+        "lat": 34.8083,
+        "lon": 135.6717
+      },
+      "sourceIds": [
+        "0011",
+        "0013"
+      ]
+    },
+    {
+      "key": "2310000",
+      "label": "名古屋市",
+      "address": "愛知県名古屋市",
+      "alertArea": "愛知県",
+      "moe": {
+        "point": "51106",
+        "fallbackPoint": "",
+        "pointName": "名古屋",
+        "alertArea": "愛知県",
+        "region": "05",
+        "prefecture": "51"
+      },
+      "jma": {
+        "amedasPoint": "51106",
+        "amedasSupplementPoint": "",
+        "forecastArea": "230000",
+        "forecastWeatherArea": "230010",
+        "forecastTempPoint": "51106",
+        "forecastLabel": "名古屋市",
+        "warnArea": "230000",
+        "warnCity": "2310000",
+        "warnCityLabel": "名古屋市"
+      },
+      "geo": {
+        "lat": 35.181,
+        "lon": 136.906
+      },
+      "sourceIds": [
+        "0010",
+        "0028"
+      ]
+    },
+    {
+      "key": "2722300",
+      "label": "門真市",
+      "address": "大阪府門真市",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "",
+        "forecastLabel": "門真市",
+        "warnArea": "270000",
+        "warnCity": "2722300",
+        "warnCityLabel": "門真市"
+      },
+      "geo": {
+        "lat": 34.739548,
+        "lon": 135.586884
+      },
+      "sourceIds": [
+        "0016"
+      ]
+    },
+    {
+      "key": "2710000",
+      "label": "淀川区",
+      "address": "大阪府大阪市淀川区西中島3丁目9-15",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "淀川区",
+        "warnArea": "270000",
+        "warnCity": "2710000",
+        "warnCityLabel": "淀川区"
+      },
+      "geo": {
+        "lat": 34.7275,
+        "lon": 135.4995
+      },
+      "sourceIds": [
+        "0003",
+        "0023"
+      ]
+    }
+  ]
+}
