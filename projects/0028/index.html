@@ -13,6 +13,9 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <!-- clock: jst-network-v2 / 表示・同期は常に Asia/Tokyo（端末TZ非依存） -->
+    <link rel="preconnect" href="https://www.jma.go.jp" crossorigin>
+    <link rel="dns-prefetch" href="https://www.jma.go.jp">
+    <link rel="preload" href="./assets/konoike_logo.png?v=20261130" as="image">
     <title>Signage 15面 1920×176 - 名古屋市 鴻池組（気象・警報）</title>
     <script>
 /** デザイン 1920×176。原点(0,0)。全体が欠けず見えるようシェル内で fit */
@@ -223,25 +226,41 @@
     </div>
 </div>
 <script>
-/* 天気帯を出してから読む。defer のままでは load 完了が遅く、プレイヤーが帯を出せない */
+/* 高速起動: DOM準備後すぐ開始。CSS/JS先読みと extra 取得を並列 */
 (function () {
+    /* 気象API接続を先に温める */
+    try {
+        fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt', {
+            mode: 'cors',
+            cache: 'no-store'
+        }).catch(function () {});
+    } catch (e) {}
     var css = [
         './assets/signage.css?v=20261112d',
         '../../shared/css/white-hero.css?v=20260923',
         '../../shared/css/color-hero.css?v=20260923'
     ];
     var js = [
-        './assets/site-config.js?v=20261201f',
+        './assets/site-config.js?v=20261201g',
         './assets/signage-bg.js?v=20261112d',
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261201f'
+        './assets/signage-main.js?v=20261201g'
     ];
     function loadCss() {
         css.forEach(function (href) {
             var link = document.createElement('link');
             link.rel = 'stylesheet';
+            link.href = href;
+            document.head.appendChild(link);
+        });
+    }
+    function preloadScripts() {
+        js.forEach(function (href) {
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'script';
             link.href = href;
             document.head.appendChild(link);
         });
@@ -271,17 +290,20 @@
         if (canvas && logo) canvas.appendChild(logo);
     }
     function start() {
-        fetch('./assets/signage-extra.html?v=20261112d')
+        loadCss();
+        preloadScripts();
+        var extraP = fetch('./assets/signage-extra.html?v=20261112d')
             .then(function (res) { return res.ok ? res.text() : ''; })
             .then(function (text) { if (text) mountExtra(text); })
-            .catch(function () {})
-            .then(function () {
-                loadCss();
-                loadJs(0);
-            });
+            .catch(function () {});
+        /* extra を待ってから本体JS（警告シーンDOMが必要）。先読み済みなので注入は速い */
+        extraP.then(function () { loadJs(0); });
     }
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
 })();
 </script>
 </body>
