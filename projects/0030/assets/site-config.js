@@ -48,12 +48,12 @@
   global.SignageConfig = cfg;
 
   global.SIGNAGE_CONFIG = {
-    logoSrc: '',
-    logoAlt: '株式会社安藤・間',
+    logoSrc: './assets/logo.jpg?v=20261201d',
+    logoAlt: '安藤ハザマ',
     logoPanelBg: '#ffffff',
     logoCorpSrc: '',
     logoCorpAlt: '',
-    footLogoSrc: '',
+    footLogoSrc: './assets/logo.jpg?v=20261201d',
     footBannerSrc: ''
   };
 })(typeof window !== 'undefined' ? window : global);
