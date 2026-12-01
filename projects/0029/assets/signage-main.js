@@ -6921,12 +6921,16 @@
         async function waitForBootReveal_(reason) {
             if (appRevealDone_) return;
             let frames = 0;
-            while (!appRevealDone_ && frames < 180) {
+            const t0 = Date.now();
+            while (!appRevealDone_ && frames < 180 && (Date.now() - t0) < 2500) {
                 if (firstSceneContentReady_()) {
                     await revealSignageApp_(reason || 'content-ready');
                     return;
                 }
-                await waitForNextPaint_();
+                await Promise.race([
+                    waitForNextPaint_(),
+                    new Promise(function (resolve) { setTimeout(resolve, 50); })
+                ]);
                 frames += 1;
             }
             if (!appRevealDone_) await revealSignageApp_(reason ? (reason + '-safety') : 'safety');
@@ -6956,9 +6960,9 @@
             armFirstSceneReveal_();
             bootWarnCatchup_ = true;
             playLiveThenClock_();
-            await waitForBootReveal_('shown');
+            /* 表示待ちより先に気象を取りにいく（待機中の空表示を防ぐ） */
             updateRainWarnFromJmaDirect_().catch(function (e) { console.warn('[boot] warn', e); });
-            runScheduledFetch({
+            const bootFetch_ = runScheduledFetch({
                 jma: true,
                 moe: needMoe,
                 nowc: needNowc,
@@ -6970,6 +6974,8 @@
                 console.warn('[boot] fetch', e);
                 if (lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
             });
+            await waitForBootReveal_('shown');
+            await bootFetch_;
         } catch (err) {
             console.error('Init:', err);
             bootDisplayHold_ = false;

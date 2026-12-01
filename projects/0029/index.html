@@ -137,8 +137,12 @@
     <style>
         html, body {
             margin: 0; padding: 0; overflow: hidden;
-            background: #7ecff2;
+            /* signage.css の黒を上書き。PCブラウザで黒画面に見えないようにする */
+            background: #7ecff2 !important;
             font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+        }
+        .stage-shell {
+            background: #7ecff2 !important;
         }
         .canvas, .content-area, #scene2.s2-ticker, #scene2 .s2-scroll-wrap {
             background: #7ecff2;
@@ -230,12 +234,12 @@
         '../../shared/css/color-hero.css?v=20260923'
     ];
     var js = [
-        './assets/site-config.js?v=20261201b',
+        './assets/site-config.js?v=20261201e',
         './assets/signage-bg.js?v=20261112d',
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261201b'
+        './assets/signage-main.js?v=20261201e'
     ];
     function loadCss() {
         css.forEach(function (href) {
