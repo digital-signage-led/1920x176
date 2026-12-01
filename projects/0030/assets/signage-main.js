@@ -1,4 +1,4 @@
-﻿const query = new URLSearchParams(window.location.search);
+const query = new URLSearchParams(window.location.search);
     /* デモモード・プレビュー警報は使わない（気象庁の実発表のみ） */
     const demoParam = '';
     const DEMO_SIGNAGE = false;
@@ -172,7 +172,7 @@
     function getSiteLocationLabel_() {
         return (SITE_CFG.site && SITE_CFG.site.locationLabel)
             || (SITE_CFG.jma && SITE_CFG.jma.forecastLabel)
-            || '一宮市'
+            || '名古屋市'
     }
     function applySiteLocationLabels_() {
         const label = getSiteLocationLabel_();
@@ -243,7 +243,7 @@
         return base + sep + 'type=bundle';
     }
     const JMA_AMEDAS_POINT =
-        query.get('jmaPoint') || (SITE_CFG.jma && SITE_CFG.jma.amedasPoint) || '51011';
+        query.get('jmaPoint') || (SITE_CFG.jma && SITE_CFG.jma.amedasPoint) || '51106';
     const JMA_AMEDAS_SUPPLEMENT_POINT =
         query.get('jmaSupplementPoint') || (SITE_CFG.jma && SITE_CFG.jma.amedasSupplementPoint) || '';
     const JMA_FORECAST_AREA_CODE =
@@ -1004,15 +1004,15 @@
         };
     }
     const JMA_WARN_AREA = query.get('warnArea') || (SITE_CFG.jma && SITE_CFG.jma.warnArea) || '230000';   /* 愛知県 */
-    const JMA_WARN_CITY = query.get('warnCity') || (SITE_CFG.jma && SITE_CFG.jma.warnCity) || '2320300';  /* 一宮市 */
+    const JMA_WARN_CITY = query.get('warnCity') || (SITE_CFG.jma && SITE_CFG.jma.warnCity) || '2310000';  /* 名古屋市 */
     const JMA_WARN_CITY_LABELS = {
-        '2320300': '一宮市',
+        '2310000': '名古屋市',
         '230000': '愛知県'
     };
     function municipalityLabel_(name, code) {
         const n = String(name || '').trim();
         const c = String(code || '');
-        if (c === '2320300' || n.indexOf('一宮') >= 0) return '一宮市';
+        if (c === '2310000' || n.indexOf('名古屋') >= 0) return '名古屋市';
         const city = n.match(/^(.*?市)/);
         if (city && (/区/.test(n) || /市.+区/.test(n))) {
             const ku = n.match(/([^市]+区)$/);
@@ -1022,7 +1022,7 @@
         if (/[市町村]$/.test(n) && n.indexOf('県') < 0) return n;
         return JMA_WARN_CITY_LABELS[c]
             || (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel)
-            || '一宮市'
+            || '名古屋市'
     }
     function getJmaWarnPlaceLabel_() {
         return municipalityLabel_(rainWarnMeta.cityName, JMA_WARN_CITY);
@@ -1113,7 +1113,7 @@
             areaTypes: [{ areas: areas }]
         };
     }
-    /** 一宮市だけを使う。親地域と混ぜない＝解除後に残らない */
+    /** 名古屋市だけを使う。親地域と混ぜない＝解除後に残らない */
     function jmaWarnAreasForPreferredCode_(warnJson) {
         if (!warnJson || !warnJson.areaTypes) return [];
         const codes = jmaWarnMatchCodes_();
@@ -1130,7 +1130,7 @@
         return [];
     }
     let rainWarnMeta = {
-        cityName: (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel) || '一宮市',
+        cityName: (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel) || '名古屋市',
         issuedAt: '',
         updatedAt: ''
     };
@@ -2387,7 +2387,7 @@
     }
     function fillWhiteMidChips_(track, items) {
         whiteClearTrack_(track);
-        const placeName = getJmaWarnPlaceLabel_() || '一宮市'
+        const placeName = getJmaWarnPlaceLabel_() || '名古屋市'
         const byKey = {};
         const rows = [];
         (items || []).forEach(function (item) {
@@ -4631,7 +4631,7 @@
     /* 風向・風速は主地点に無いとき最寄り（amedasSupplementPoint）から取る */
     const AMEDAS_POINT_SUPPLEMENT_KEYS = [
         'temp', 'humidity', 'pressure', 'normalPressure', 'maxTemp', 'minTemp', 'gust',
-        'wind', 'windDirection'
+        'wind', 'windDirection', 'precipitation10m', 'precipitation1h'
     ];
     function amedasObsNeedsPointSupplement_(obs) {
         if (!obs) return true;
@@ -4644,7 +4644,9 @@
         if (!extra) return base;
         const out = Object.assign({}, base);
         AMEDAS_POINT_SUPPLEMENT_KEYS.forEach(function (k) {
-            if (amedasFieldValue(out[k]) == null && extra[k] != null) out[k] = extra[k];
+            if (amedasFieldValue(out[k]) == null && amedasFieldValue(extra[k]) != null) {
+                out[k] = extra[k];
+            }
         });
         return out;
     }
@@ -4705,16 +4707,37 @@
         } catch (supErr) {
             console.warn('[JMA] 主地点補完(point)失敗:', supErr.message || supErr);
         }
-        if (!amedasObsNeedsPointSupplement_(out) || !JMA_AMEDAS_SUPPLEMENT_POINT
-            || String(JMA_AMEDAS_SUPPLEMENT_POINT) === String(JMA_AMEDAS_POINT)) {
-            return out;
+        if (amedasObsNeedsPointSupplement_(out) && JMA_AMEDAS_SUPPLEMENT_POINT
+            && String(JMA_AMEDAS_SUPPLEMENT_POINT) !== String(JMA_AMEDAS_POINT)) {
+            try {
+                const remote = await fetchJmaAmedasObsForPoint_(JMA_AMEDAS_SUPPLEMENT_POINT, ymd, hhmm, exactKey, blockH);
+                out = mergeAmedasObs_(out, remote);
+                console.log('[JMA] 近傍地点補完', JMA_AMEDAS_SUPPLEMENT_POINT, '→ 主地点', JMA_AMEDAS_POINT);
+            } catch (remoteErr) {
+                console.warn('[JMA] 近傍地点補完失敗:', remoteErr.message || remoteErr);
+            }
         }
-        try {
-            const remote = await fetchJmaAmedasObsForPoint_(JMA_AMEDAS_SUPPLEMENT_POINT, ymd, hhmm, exactKey, blockH);
-            out = mergeAmedasObs_(out, remote);
-            console.log('[JMA] 近傍地点補完', JMA_AMEDAS_SUPPLEMENT_POINT, '→ 主地点', JMA_AMEDAS_POINT);
-        } catch (remoteErr) {
-            console.warn('[JMA] 近傍地点補完失敗:', remoteErr.message || remoteErr);
+        /* 主地点の当日過去ブロックから残欠測（気圧など）を埋める */
+        if (amedasObsNeedsPointSupplement_(out)) {
+            let h = Number(blockH);
+            for (let i = 0; i < 4 && amedasObsNeedsPointSupplement_(out) && h >= 3; i++) {
+                h -= 3;
+                const prevBlock = String(h).padStart(2, '0');
+                try {
+                    const res = await fetch(
+                        `https://www.jma.go.jp/bosai/amedas/data/point/${JMA_AMEDAS_POINT}/${ymd}_${prevBlock}.json`,
+                        JMA_FETCH_HEADERS
+                    );
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const keys = Object.keys(data).filter(function (k) { return /^\d{14}$/.test(k); }).sort();
+                    if (!keys.length) continue;
+                    const prevObs = fillAmedasMissingFromPointHistory_(data, data[keys[keys.length - 1]], keys[keys.length - 1]);
+                    out = mergeAmedasObs_(out, prevObs);
+                } catch (prevErr) {
+                    console.warn('[JMA] 過去ブロック補完失敗:', prevBlock, prevErr.message || prevErr);
+                }
+            }
         }
         return out;
     }
@@ -5498,7 +5521,7 @@
         const banner = getS1FootBannerSrc_();
         if (banner) {
             slots.push('<div class="s1-wbgt-slot s1-wbgt-site-slot"><img class="s1-wbgt-banner" src="'
-                + escapeS1Html(banner) + '" alt="一宮市" decoding="async"></div>');
+                + escapeS1Html(banner) + '" alt="名古屋市" decoding="async"></div>');
         }
         const name = String(getS1SiteFootName_() || '').trim();
         if (name) {
