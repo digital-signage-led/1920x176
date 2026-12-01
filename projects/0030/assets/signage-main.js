@@ -288,6 +288,20 @@ const query = new URLSearchParams(window.location.search);
             });
         });
     }
+    async function waitForAppFonts_() {
+        if (!(document.fonts && document.fonts.load)) return;
+        try {
+            await Promise.race([
+                Promise.all([
+                    document.fonts.load('900 64px "Noto Sans JP"'),
+                    document.fonts.load('900 92px Inter'),
+                    document.fonts.load('900 48px "Noto Sans JP"'),
+                    document.fonts.ready
+                ]),
+                new Promise(function (resolve) { setTimeout(resolve, 3000); })
+            ]);
+        } catch (e) {}
+    }
     async function revealSignageApp_(reason) {
         if (appRevealDone_) return;
         appRevealDone_ = true;
@@ -296,6 +310,7 @@ const query = new URLSearchParams(window.location.search);
         try {
             if (typeof window.fitToPlayer_ === 'function') window.fitToPlayer_();
         } catch (e) {}
+        await waitForAppFonts_();
         await waitForNextPaint_();
         document.documentElement.classList.remove('is-loading');
         if (document.body) document.body.classList.remove('is-loading');
