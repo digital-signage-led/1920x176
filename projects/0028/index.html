@@ -102,11 +102,12 @@
         canvas.style.padding = '0';
         canvas.style.zoom = '1';
         canvas.style.transform = (s === 1) ? 'none' : ('scale(' + s + ')');
-        document.documentElement.style.width = vw + 'px';
-        document.documentElement.style.height = vh + 'px';
+        /* ページ領域は帯サイズだけ。下の余白（黒/空）は出さない */
+        document.documentElement.style.width = outW + 'px';
+        document.documentElement.style.height = outH + 'px';
         if (document.body) {
-            document.body.style.width = vw + 'px';
-            document.body.style.height = vh + 'px';
+            document.body.style.width = outW + 'px';
+            document.body.style.height = outH + 'px';
             document.body.style.margin = '0';
             document.body.style.padding = '0';
             document.body.style.overflow = 'hidden';
@@ -230,12 +231,12 @@
         '../../shared/css/color-hero.css?v=20260923'
     ];
     var js = [
-        './assets/site-config.js?v=20261201b',
+        './assets/site-config.js?v=20261201f',
         './assets/signage-bg.js?v=20261112d',
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261201b'
+        './assets/signage-main.js?v=20261201f'
     ];
     function loadCss() {
         css.forEach(function (href) {
