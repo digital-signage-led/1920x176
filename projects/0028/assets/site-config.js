@@ -29,7 +29,8 @@
     },
     jma: {
       amedasPoint: '51106',
-      amedasSupplementPoint: '',
+      /* 名古屋欠測時は最寄り大府で気温・湿度・風・雨などを補完 */
+      amedasSupplementPoint: '51216',
       forecastArea: '230000',
       forecastWeatherArea: '230010',
       forecastTempPoint: '51106',

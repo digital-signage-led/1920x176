@@ -4631,7 +4631,7 @@
     /* 風向・風速は主地点に無いとき最寄り（amedasSupplementPoint）から取る */
     const AMEDAS_POINT_SUPPLEMENT_KEYS = [
         'temp', 'humidity', 'pressure', 'normalPressure', 'maxTemp', 'minTemp', 'gust',
-        'wind', 'windDirection'
+        'wind', 'windDirection', 'precipitation10m', 'precipitation1h'
     ];
     function amedasObsNeedsPointSupplement_(obs) {
         if (!obs) return true;
@@ -4644,7 +4644,9 @@
         if (!extra) return base;
         const out = Object.assign({}, base);
         AMEDAS_POINT_SUPPLEMENT_KEYS.forEach(function (k) {
-            if (amedasFieldValue(out[k]) == null && extra[k] != null) out[k] = extra[k];
+            if (amedasFieldValue(out[k]) == null && amedasFieldValue(extra[k]) != null) {
+                out[k] = extra[k];
+            }
         });
         return out;
     }
@@ -4705,16 +4707,37 @@
         } catch (supErr) {
             console.warn('[JMA] 主地点補完(point)失敗:', supErr.message || supErr);
         }
-        if (!amedasObsNeedsPointSupplement_(out) || !JMA_AMEDAS_SUPPLEMENT_POINT
-            || String(JMA_AMEDAS_SUPPLEMENT_POINT) === String(JMA_AMEDAS_POINT)) {
-            return out;
+        if (amedasObsNeedsPointSupplement_(out) && JMA_AMEDAS_SUPPLEMENT_POINT
+            && String(JMA_AMEDAS_SUPPLEMENT_POINT) !== String(JMA_AMEDAS_POINT)) {
+            try {
+                const remote = await fetchJmaAmedasObsForPoint_(JMA_AMEDAS_SUPPLEMENT_POINT, ymd, hhmm, exactKey, blockH);
+                out = mergeAmedasObs_(out, remote);
+                console.log('[JMA] 近傍地点補完', JMA_AMEDAS_SUPPLEMENT_POINT, '→ 主地点', JMA_AMEDAS_POINT);
+            } catch (remoteErr) {
+                console.warn('[JMA] 近傍地点補完失敗:', remoteErr.message || remoteErr);
+            }
         }
-        try {
-            const remote = await fetchJmaAmedasObsForPoint_(JMA_AMEDAS_SUPPLEMENT_POINT, ymd, hhmm, exactKey, blockH);
-            out = mergeAmedasObs_(out, remote);
-            console.log('[JMA] 近傍地点補完', JMA_AMEDAS_SUPPLEMENT_POINT, '→ 主地点', JMA_AMEDAS_POINT);
-        } catch (remoteErr) {
-            console.warn('[JMA] 近傍地点補完失敗:', remoteErr.message || remoteErr);
+        /* 主地点の当日過去ブロックから残欠測（気圧など）を埋める */
+        if (amedasObsNeedsPointSupplement_(out)) {
+            let h = Number(blockH);
+            for (let i = 0; i < 4 && amedasObsNeedsPointSupplement_(out) && h >= 3; i++) {
+                h -= 3;
+                const prevBlock = String(h).padStart(2, '0');
+                try {
+                    const res = await fetch(
+                        `https://www.jma.go.jp/bosai/amedas/data/point/${JMA_AMEDAS_POINT}/${ymd}_${prevBlock}.json`,
+                        JMA_FETCH_HEADERS
+                    );
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const keys = Object.keys(data).filter(function (k) { return /^\d{14}$/.test(k); }).sort();
+                    if (!keys.length) continue;
+                    const prevObs = fillAmedasMissingFromPointHistory_(data, data[keys[keys.length - 1]], keys[keys.length - 1]);
+                    out = mergeAmedasObs_(out, prevObs);
+                } catch (prevErr) {
+                    console.warn('[JMA] 過去ブロック補完失敗:', prevBlock, prevErr.message || prevErr);
+                }
+            }
         }
         return out;
     }

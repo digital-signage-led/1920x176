@@ -1,7 +1,7 @@
 /**
  * 現場設定（愛知県名古屋市 / 0029 TOKAI IMPRO CONSTRUCTION）
  * 気象観測＋警報。天気帯の末尾にロゴ。
- * 雨・気温・湿度・風・気圧は名古屋（51106）。
+ * 主地点は名古屋（51106）。欠測時は最寄り大府（51216）で気温・湿度・風・雨などを補完。
  * 予報の天気は愛知県西部（230010）。週間の最高気温は名古屋（51106）。
  * WBGT は環境省の名古屋（51106）。警報は名古屋市（2310000）。
  * 0010三菱重工・0028鴻池組（名古屋市）とは別案件。
@@ -29,7 +29,7 @@
     },
     jma: {
       amedasPoint: "51106",
-      amedasSupplementPoint: "",
+      amedasSupplementPoint: "51216",
       forecastArea: "230000",
       forecastWeatherArea: "230010",
       forecastTempPoint: "51106",
