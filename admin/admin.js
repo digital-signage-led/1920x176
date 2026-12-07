@@ -70,13 +70,30 @@
   }
 
   function renderLocations() {
-    var sel = $('location');
-    sel.innerHTML = '<option value="">地点を選択</option>';
-    state.locations.forEach(function (loc) {
-      var opt = document.createElement('option');
-      opt.value = loc.label;
-      opt.textContent = loc.label + '（AMeDAS ' + loc.jma.amedasPoint + ' / 警報 ' + loc.jma.warnCity + '）';
-      sel.appendChild(opt);
+    var list = $('locationList');
+    var q = String($('locationSearch').value || '').trim().toLowerCase();
+    var selected = $('location').value;
+    var rows = state.locations.slice().sort(function (a, b) {
+      return String(a.label).localeCompare(String(b.label), 'ja');
+    }).filter(function (loc) {
+      if (!q) return true;
+      var hay = [loc.label, loc.address, loc.jma && loc.jma.amedasPoint, loc.jma && loc.jma.warnCity].join(' ').toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    list.innerHTML = '';
+    if (!rows.length) {
+      list.innerHTML = '<div class="loc-empty">該当する地点がありません</div>';
+      return;
+    }
+    rows.forEach(function (loc) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'loc-item' + (loc.label === selected ? ' is-selected' : '');
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', loc.label === selected ? 'true' : 'false');
+      btn.dataset.label = loc.label;
+      btn.textContent = loc.label + '（AMeDAS ' + loc.jma.amedasPoint + ' / 警報 ' + loc.jma.warnCity + '）';
+      list.appendChild(btn);
     });
   }
 
@@ -194,6 +211,13 @@
       });
     });
     $('createForm').addEventListener('submit', createProject);
+    $('locationSearch').addEventListener('input', renderLocations);
+    $('locationList').addEventListener('click', function (e) {
+      var btn = e.target.closest('.loc-item');
+      if (!btn) return;
+      $('location').value = btn.dataset.label || '';
+      renderLocations();
+    });
     var drop = $('drop');
     var input = $('logoInput');
     drop.addEventListener('click', function () { input.click(); });

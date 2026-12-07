@@ -7,8 +7,8 @@ var dirs = fs.readdirSync(path.join(root, 'projects')).filter(function (d) {
 }).sort();
 
 function g(t, k) {
-  var m = t.match(new RegExp(k + "\\s*:\\s*'([^']*)'"));
-  return m ? m[1] : '';
+  var m = t.match(new RegExp(k + '\\s*:\\s*([\'"])(.*?)\\1'));
+  return m ? m[2] : '';
 }
 function gn(t, k) {
   var m = t.match(new RegExp(k + '\\s*:\\s*([0-9.]+)'));
@@ -22,7 +22,8 @@ dirs.forEach(function (id) {
   var t = fs.readFileSync(file, 'utf8');
   var label = g(t, 'warnCityLabel') || g(t, 'label');
   var warnCity = g(t, 'warnCity');
-  var key = warnCity || label;
+  /* 大阪市と淀川区のように警報コードが同じでも、表示名が違えば別地点にする */
+  var key = label || warnCity;
   if (!key) return;
   var amedas = g(t, 'amedasPoint');
   var supp = g(t, 'amedasSupplementPoint') || '';

@@ -3,7 +3,7 @@
   "note": "既存案件の site-config から抽出。管理画面の地点プリセットに使う。",
   "locations": [
     {
-      "key": "1410012",
+      "key": "磯子区",
       "label": "磯子区",
       "address": "横浜市磯子区鳳町1番1号",
       "alertArea": "神奈川県",
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "key": "2320300",
+      "key": "一宮市",
       "label": "一宮市",
       "address": "愛知県一宮市",
       "alertArea": "愛知県",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "key": "2620500",
+      "key": "宮津市",
       "label": "宮津市",
       "address": "京都府宮津市",
       "alertArea": "京都府",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "key": "4120100",
+      "key": "佐賀市",
       "label": "佐賀市",
       "address": "佐賀県佐賀市中の小路2番5号",
       "alertArea": "佐賀県",
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "key": "2714000",
+      "key": "堺市",
       "label": "堺市",
       "address": "〒587-0042 大阪府堺市美原区木材通3-1-8",
       "alertArea": "大阪府",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "key": "2844200",
+      "key": "市川町",
       "label": "市川町",
       "address": "兵庫県神崎郡市川町浅野地内",
       "alertArea": "兵庫県",
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "key": "4034200",
+      "key": "篠栗町",
       "label": "篠栗町",
       "address": "〒811-2411 福岡県糟屋郡篠栗町若杉779-18（クリーンパークわかすぎ敷地内）",
       "alertArea": "福岡県",
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "key": "2720900",
+      "key": "守口市",
       "label": "守口市",
       "address": "大阪府守口市",
       "alertArea": "大阪府",
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "key": "2321900",
+      "key": "小牧市",
       "label": "小牧市",
       "address": "愛知県小牧市",
       "alertArea": "愛知県",
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "key": "2722400",
+      "key": "摂津市",
       "label": "摂津市",
       "address": "大阪府摂津市西一津屋1-1",
       "alertArea": "大阪府",
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "key": "2820800",
+      "key": "相生市",
       "label": "相生市",
       "address": "兵庫県相生市 IHI相生工場内（詳細住所未確認）",
       "alertArea": "兵庫県",
@@ -357,7 +357,71 @@
       ]
     },
     {
-      "key": "2120600",
+      "key": "大阪市",
+      "label": "大阪市",
+      "address": "大阪府大阪市",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "大阪市",
+        "warnArea": "270000",
+        "warnCity": "2710000",
+        "warnCityLabel": "大阪市"
+      },
+      "geo": {
+        "lat": 34.6817,
+        "lon": 135.5183
+      },
+      "sourceIds": [
+        "0023"
+      ]
+    },
+    {
+      "key": "大正区",
+      "label": "大正区",
+      "address": "大阪府大阪市大正区",
+      "alertArea": "大阪府",
+      "moe": {
+        "point": "62078",
+        "fallbackPoint": "",
+        "pointName": "大阪",
+        "alertArea": "大阪府",
+        "region": "06",
+        "prefecture": "62"
+      },
+      "jma": {
+        "amedasPoint": "62078",
+        "amedasSupplementPoint": "",
+        "forecastArea": "270000",
+        "forecastWeatherArea": "270000",
+        "forecastTempPoint": "62078",
+        "forecastLabel": "大正区",
+        "warnArea": "270000",
+        "warnCity": "2710000",
+        "warnCityLabel": "大正区"
+      },
+      "geo": {
+        "lat": 34.6503,
+        "lon": 135.4728
+      },
+      "sourceIds": [
+        "0031"
+      ]
+    },
+    {
+      "key": "中津川市",
       "label": "中津川市",
       "address": "岐阜県中津川市",
       "alertArea": "岐阜県",
@@ -389,7 +453,7 @@
       ]
     },
     {
-      "key": "2936300",
+      "key": "田原本町",
       "label": "田原本町",
       "address": "奈良県磯城郡田原本町",
       "alertArea": "奈良県",
@@ -421,7 +485,7 @@
       ]
     },
     {
-      "key": "2322200",
+      "key": "東海市",
       "label": "東海市",
       "address": "愛知県東海市",
       "alertArea": "愛知県",
@@ -455,7 +519,7 @@
       ]
     },
     {
-      "key": "2722700",
+      "key": "東大阪市",
       "label": "東大阪市",
       "address": "大阪府東大阪市鴻池新田",
       "alertArea": "大阪府",
@@ -487,7 +551,7 @@
       ]
     },
     {
-      "key": "2621000",
+      "key": "八幡市",
       "label": "八幡市",
       "address": "京都府八幡市戸津水戸城301番地内",
       "alertArea": "京都府",
@@ -519,7 +583,7 @@
       ]
     },
     {
-      "key": "2620200",
+      "key": "舞鶴市",
       "label": "舞鶴市",
       "address": "京都府舞鶴市上福井117番地",
       "alertArea": "京都府",
@@ -551,7 +615,7 @@
       ]
     },
     {
-      "key": "2721000",
+      "key": "枚方市",
       "label": "枚方市",
       "address": "大阪府枚方市",
       "alertArea": "大阪府",
@@ -584,7 +648,7 @@
       ]
     },
     {
-      "key": "2310000",
+      "key": "名古屋市",
       "label": "名古屋市",
       "address": "愛知県名古屋市",
       "alertArea": "愛知県",
@@ -619,7 +683,7 @@
       ]
     },
     {
-      "key": "2722300",
+      "key": "門真市",
       "label": "門真市",
       "address": "大阪府門真市",
       "alertArea": "大阪府",
@@ -651,7 +715,7 @@
       ]
     },
     {
-      "key": "2710000",
+      "key": "淀川区",
       "label": "淀川区",
       "address": "大阪府大阪市淀川区西中島3丁目9-15",
       "alertArea": "大阪府",
@@ -679,8 +743,7 @@
         "lon": 135.4995
       },
       "sourceIds": [
-        "0003",
-        "0023"
+        "0003"
       ]
     }
   ]

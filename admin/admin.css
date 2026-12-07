@@ -126,6 +126,35 @@ label {
   letter-spacing: 0.04em;
 }
 .field { margin-bottom: 12px; }
+.loc-list {
+  margin-top: 8px;
+  max-height: 280px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #0d1218;
+}
+.loc-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.loc-item:last-child { border-bottom: 0; }
+.loc-item:hover { background: rgba(61,156,240,0.12); }
+.loc-item.is-selected { background: #1d4ed8; color: #fff; }
+.loc-empty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
 .row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

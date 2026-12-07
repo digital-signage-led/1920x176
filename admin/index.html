@@ -52,8 +52,10 @@
         </p>
         <form id="createForm">
           <div class="field">
-            <label for="location">地点（必須）</label>
-            <select id="location" required></select>
+            <label for="locationSearch">地点（必須）</label>
+            <input id="locationSearch" type="search" placeholder="地点名で絞り込み" autocomplete="off">
+            <div id="locationList" class="loc-list" role="listbox" aria-label="地点"></div>
+            <input type="hidden" id="location" value="">
           </div>
           <div class="row-2">
             <div class="field">
