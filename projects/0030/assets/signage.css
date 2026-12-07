@@ -23,13 +23,13 @@
             width: 100% !important; height: 100% !important;
             overflow: hidden !important;
             overscroll-behavior: none;
-            background-color: #000;
+            background-color: #7ecff2;
             font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
-        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+        body { margin: 0; padding: 0; background-color: #7ecff2; overflow: hidden; font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
         html.no-clock-scene #scene1,
         html.no-wbgt-scene #scene4,
         html.no-forecast-scene #scene5,
@@ -43,7 +43,7 @@
         }
         html.native-1920 .demo-badge,
         body.native-1920 .demo-badge { display: none !important; }
-        /* プレイヤー実画面いっぱいに黒下地。本体は .canvas を fit */
+        /* 再読込の隙間は気象の水色。黒下地にしない */
         html.native-1920,
         body.native-1920 {
             width: 100% !important; height: 100% !important;
@@ -51,12 +51,12 @@
             max-width: none; max-height: none;
             margin: 0 !important; padding: 0 !important;
             overflow: hidden !important;
-            background: #000;
+            background: #7ecff2;
             position: relative;
         }
         body.native-1920 {
             display: block;
-            background: #000;
+            background: #7ecff2;
         }
         /* デザイン実寸は常に 1920×176。fit は .stage-shell がクリップ枠 */
         .stage-shell {
@@ -67,7 +67,7 @@
             overflow: hidden;
             transform-origin: 0 0;
             z-index: 1;
-            background: #000;
+            background: #7ecff2;
         }
         html.native-1920 .canvas, body.native-1920 .canvas,
         html.player-fit .canvas, body.player-fit .canvas {
@@ -107,7 +107,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: flex-start;
-            background: #000;
+            background: #7ecff2;
         }
         body.browser-preview .canvas {
             transform-origin: top left;

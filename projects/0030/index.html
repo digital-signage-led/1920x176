@@ -23,7 +23,26 @@
     <script>
 /** デザイン 1920×176。原点(0,0)。全体が欠けず見えるようシェル内で fit */
 (function () {
-    document.documentElement.classList.add('is-loading');
+    var FACE_KEY = 'board_site_0030_player_face';
+    var face = 'weather';
+    var bg = '#7ecff2';
+    try {
+        var rec = JSON.parse(localStorage.getItem(FACE_KEY) || 'null');
+        if (rec && rec.warn && (Date.now() - (rec.at || 0)) < 6 * 60 * 60 * 1000) {
+            face = rec.face === 'warn' ? 'weather' : 'warn';
+            if (face === 'warn') bg = rec.color || '#f2e700';
+        }
+        localStorage.setItem(FACE_KEY, JSON.stringify({
+            face: face,
+            warn: !!(rec && rec.warn),
+            color: (rec && rec.color) || '#f2e700',
+            at: Date.now()
+        }));
+    } catch (e) {}
+    window.__PLAYER_FACE__ = face;
+    document.documentElement.style.background = bg;
+    document.documentElement.style.setProperty('--player-face-bg', bg);
+    if (face === 'warn') document.documentElement.classList.add('player-face-warn');
     var q = new URLSearchParams(location.search);
     var STAGE_W = 1920;
     var STAGE_H = 176;
@@ -145,14 +164,18 @@
     <style>
         html, body {
             margin: 0; padding: 0; overflow: hidden;
-            background: #000;
+            background: #7ecff2;
             font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
         }
-        /* フォント確定まで非表示（太さのチラつき防止） */
-        html.is-loading .stage-shell,
-        html.is-loading .canvas {
-            visibility: hidden !important;
+        html.player-face-warn,
+        html.player-face-warn body,
+        html.player-face-warn .canvas,
+        html.player-face-warn .content-area,
+        html.player-face-warn #scene2.s2-ticker,
+        html.player-face-warn #scene2 .s2-scroll-wrap {
+            background: var(--player-face-bg, #f2e700);
         }
+        html.player-face-warn #scene2.s2-ticker { visibility: hidden; }
         .canvas, .content-area, #scene2.s2-ticker, #scene2 .s2-scroll-wrap {
             background: #7ecff2;
         }
@@ -249,7 +272,7 @@
     } catch (e) {}
 
     var css = [
-        './assets/signage.css?v=20261207e',
+        './assets/signage.css?v=20261207g',
         '../../shared/css/white-hero.css?v=20260923',
         '../../shared/css/color-hero.css?v=20260923'
     ];
@@ -259,7 +282,7 @@
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261207f'
+        './assets/signage-main.js?v=20261207g'
     ];
     function loadCss() {
         css.forEach(function (href) {

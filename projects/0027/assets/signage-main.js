@@ -2253,8 +2253,8 @@ const query = new URLSearchParams(window.location.search);
     /* signage-512.html playWhite。replaceChildren / append(a,b) は使わない */
     const WHITE_SPEED = 70;
     const WHITE_LIVE_LAPS = 1; /* タイマーが無いときの予備 */
-    /* 発表中は警報15秒 → 気象15秒 */
-    const LIVE_SWITCH_MS = 15000;
+    /* プレイヤー既定: リフレッシュ15秒・滞留30秒。切替は滞留に合わせ、15秒の再読込とぶつからない */
+    const LIVE_SWITCH_MS = 30000;
     let liveSwitchTimer_ = null;
     function clearLiveSwitch_() {
         if (liveSwitchTimer_) {
@@ -2728,6 +2728,7 @@ const query = new URLSearchParams(window.location.search);
             const warnJson = wRes.ok ? normalizeJmaWarningPayload_(await wRes.json()) : null;
             if (!warnJson) {
                 console.warn('[警報] 気象庁応答なし（直前の発表を維持）');
+                consumeBootWarnCatchup_();
                 return;
             }
             applyRainWarnMeta_(null, warnJson);
@@ -2738,6 +2739,7 @@ const query = new URLSearchParams(window.location.search);
             consumeBootWarnCatchup_();
         } catch (e) {
             console.warn('[警報] 気象庁取得失敗（直前の発表を維持）:', e.message || e);
+            consumeBootWarnCatchup_();
         }
     }
     function sizeRainWarnWhiteMidText_() {
@@ -3154,10 +3156,36 @@ const query = new URLSearchParams(window.location.search);
         }
         if (warnPhase_ <= 0) gotoAfterRainWarnOrScene1_();
     }
+    function notePlayerWarn_(warnOn, color) {
+        try {
+            var prev = JSON.parse(localStorage.getItem('board_site_0027_player_face') || 'null') || {};
+            localStorage.setItem('board_site_0027_player_face', JSON.stringify({
+                face: window.__PLAYER_FACE__ || prev.face || 'weather',
+                warn: !!warnOn,
+                color: color || (warnOn ? '#f2e700' : '#7ecff2'),
+                at: Date.now()
+            }));
+        } catch (e) {}
+    }
+    function playerWarnColor_() {
+        var items = getLiveWhiteEntries_();
+        var lv = items.length && items[0].level;
+        if (lv === 'warning') return '#fa2900';
+        if (lv === 'danger') return '#ab00aa';
+        if (lv === 'special') return '#111111';
+        return '#f2e700';
+    }
     function consumeBootWarnCatchup_() {
         if (!bootWarnCatchup_) return;
         bootWarnCatchup_ = false;
-        if (!getLiveWhiteEntries_().length) return;
+        var hasWarn = getLiveWhiteEntries_().length > 0;
+        notePlayerWarn_(hasWarn, hasWarn ? playerWarnColor_() : '#7ecff2');
+        if (window.__PLAYER_FACE__ === 'weather') return;
+        if (!hasWarn) {
+            document.documentElement.classList.remove('player-face-warn');
+            if (!(warnPhase_ > 0 && warnPhase_ < 4)) goToClock_();
+            return;
+        }
         if (liveWhitePlay_) return;
         if (warnPhase_ > 0 && warnPhase_ < 4) return;
         playLiveThenClock_();
@@ -3209,6 +3237,11 @@ const query = new URLSearchParams(window.location.search);
         goToClock_();
     }
     function goToClock_() {
+        if (window.__PLAYER_FACE__ === 'warn' && bootWarnCatchup_) {
+            resetWarnPhase_();
+            return;
+        }
+        document.documentElement.classList.remove('player-face-warn');
         resetWarnPhase_();
         stopWhiteHero_();
         stopWarnHero_();
@@ -3225,6 +3258,15 @@ const query = new URLSearchParams(window.location.search);
         if (warnPhase_ > 0 && warnPhase_ < 4) return;
         warnPhase_ = 1;
         runWarnPhase_();
+    }
+    function openPlayerFace_() {
+        if (window.__PLAYER_FACE__ === 'weather' && s2) {
+            document.documentElement.classList.remove('player-face-warn');
+            resetWarnPhase_();
+            transitionToScene(s2, playScene2);
+            return;
+        }
+        playLiveThenClock_();
     }
     function gotoAfterRainWarnOrScene1_() {
         if (warnPreviewKey_()) { goToClock_(); return; }
@@ -6973,7 +7015,7 @@ const query = new URLSearchParams(window.location.search);
             scheduleDataRefresh();
             armFirstSceneReveal_();
             bootWarnCatchup_ = true;
-            playLiveThenClock_();
+            openPlayerFace_();
             await waitForBootReveal_('shown');
             const bootFetch_ = runScheduledFetch({
                 jma: true,
@@ -7004,7 +7046,7 @@ const query = new URLSearchParams(window.location.search);
             scheduleDataRefresh();
             try { await updateRainWarnFromJmaDirect_(); } catch (e) {}
             armFirstSceneReveal_();
-            playLiveThenClock_();
+            openPlayerFace_();
             await waitForBootReveal_('error-fallback');
         } finally {
             bootDisplayHold_ = false;
