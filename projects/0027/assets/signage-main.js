@@ -4774,7 +4774,7 @@ const query = new URLSearchParams(window.location.search);
         }
         throw lastErr || new Error('JMA amedas point failed ' + pt);
     }
-    async function enrichAmedasObs_(obs, ymd, hhmm, exactKey, blockH) {
+    async function enrichAmedasObs_(obs, ymd, hhmm, exactKey, blockH, skipRemote) {
         let out = obs;
         if (!amedasObsNeedsPointSupplement_(out)) return out;
         try {
@@ -4783,7 +4783,7 @@ const query = new URLSearchParams(window.location.search);
         } catch (supErr) {
             console.warn('[JMA] 主地点補完(point)失敗:', supErr.message || supErr);
         }
-        if (!amedasObsNeedsPointSupplement_(out) || !JMA_AMEDAS_SUPPLEMENT_POINT
+        if (skipRemote || !amedasObsNeedsPointSupplement_(out) || !JMA_AMEDAS_SUPPLEMENT_POINT
             || String(JMA_AMEDAS_SUPPLEMENT_POINT) === String(JMA_AMEDAS_POINT)) {
             return out;
         }
@@ -4807,6 +4807,17 @@ const query = new URLSearchParams(window.location.search);
         const hhmm = `${p.hour}${p.minute}`;
         const exactKey = `${ymd}${hhmm}00`;
         const blockH = String(Math.floor(Number(p.hour) / 3) * 3).padStart(2, '0');
+        /* 一宮は雨だけなので、気温のある名古屋を同時に取りにいく */
+        const supplementP = (JMA_AMEDAS_SUPPLEMENT_POINT
+            && String(JMA_AMEDAS_SUPPLEMENT_POINT) !== String(JMA_AMEDAS_POINT))
+            ? fetchJmaAmedasObsForPoint_(JMA_AMEDAS_SUPPLEMENT_POINT, ymd, hhmm, exactKey, blockH).catch(function () { return null; })
+            : null;
+        async function withSupplement_(obs) {
+            const enriched = await enrichAmedasObs_(obs, ymd, hhmm, exactKey, blockH, !!supplementP);
+            if (!supplementP) return enriched;
+            const remote = await supplementP;
+            return remote ? mergeAmedasObs_(enriched, remote) : enriched;
+        }
         /* 気象庁の地点JSON(point)を最優先で使い、項目不足時のみ map を使う */
         const urls = [
             { kind: 'point-block', url: `https://www.jma.go.jp/bosai/amedas/data/point/${JMA_AMEDAS_POINT}/${ymd}_${blockH}.json`, exactKey },
@@ -4822,16 +4833,15 @@ const query = new URLSearchParams(window.location.search);
                 if (entry.kind === 'map') {
                     let obs = data[JMA_AMEDAS_POINT];
                     if (!obs) throw new Error('mapに地点なし');
-                    obs = await enrichAmedasObs_(obs, ymd, hhmm, exactKey, blockH);
+                    obs = await withSupplement_(obs);
                     return { latest, obs };
                 }
-                const obs = await enrichAmedasObs_(
+                const obs = await withSupplement_(
                     fillAmedasMissingFromPointHistory_(
                         data,
                         pickPointBlockObs_(data, entry.exactKey || exactKey),
                         entry.exactKey || exactKey
-                    ),
-                    ymd, hhmm, exactKey, blockH
+                    )
                 );
                 return { latest, obs };
             } catch (e) { lastErr = e; }
@@ -7015,8 +7025,8 @@ const query = new URLSearchParams(window.location.search);
             scheduleDataRefresh();
             armFirstSceneReveal_();
             bootWarnCatchup_ = true;
+            if (lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
             openPlayerFace_();
-            await waitForBootReveal_('shown');
             const bootFetch_ = runScheduledFetch({
                 jma: true,
                 moe: needMoe,
@@ -7030,6 +7040,8 @@ const query = new URLSearchParams(window.location.search);
                 console.warn('[boot] fetch', e);
                 if (lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
             });
+            await waitForBootReveal_('shown');
+            await bootFetch_;
         } catch (err) {
             console.error('Init:', err);
             bootDisplayHold_ = false;
