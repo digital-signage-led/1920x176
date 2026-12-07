@@ -15,9 +15,6 @@
     <!-- clock: jst-network-v2 / 表示・同期は常に Asia/Tokyo（端末TZ非依存） -->
     <link rel="preconnect" href="https://www.jma.go.jp" crossorigin>
     <link rel="dns-prefetch" href="https://www.jma.go.jp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=block">
     <link rel="preload" href="./assets/logo.jpg?v=20261201d" as="image">
     <title>Signage 15面 1920×176 - 名古屋市 株式会社安藤・間（気象・警報）</title>
     <script>
@@ -146,7 +143,7 @@
         html, body {
             margin: 0; padding: 0; overflow: hidden;
             background: #000;
-            font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
         }
         /* フォント確定まで非表示（太さのチラつき防止） */
         html.is-loading .stage-shell,
@@ -172,7 +169,7 @@
         #scene2.s2-ticker .s2-panel-data {
             display: flex; flex-direction: row; align-items: center; gap: 18px;
             height: 176px; padding: 0 8px 0 36px; background: transparent;
-            font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
         }
         #scene2.s2-ticker .s2-bar-label {
             color: #111; font-size: 64px; font-weight: 900; line-height: 1; white-space: nowrap;
@@ -249,7 +246,7 @@
     } catch (e) {}
 
     var css = [
-        './assets/signage.css?v=20261112d',
+        './assets/signage.css?v=20261207d',
         '../../shared/css/white-hero.css?v=20260923',
         '../../shared/css/color-hero.css?v=20260923'
     ];
@@ -259,7 +256,7 @@
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261201i'
+        './assets/signage-main.js?v=20261207d'
     ];
     function loadCss() {
         css.forEach(function (href) {

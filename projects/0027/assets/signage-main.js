@@ -1,3 +1,16 @@
+/* 本体は requestAnimationFrame を止める。帯はタイマーで動かし続ける */
+(function (w) {
+    var cancelNative = w.cancelAnimationFrame ? w.cancelAnimationFrame.bind(w) : function () {};
+    w.requestAnimationFrame = function (fn) {
+        return w.setTimeout(function () {
+            fn(typeof w.performance !== 'undefined' ? w.performance.now() : Date.now());
+        }, 16);
+    };
+    w.cancelAnimationFrame = function (id) {
+        w.clearTimeout(id);
+        try { cancelNative(id); } catch (e) {}
+    };
+})(typeof window !== 'undefined' ? window : global);
 const query = new URLSearchParams(window.location.search);
     /* デモモード・プレビュー警報は使わない（気象庁の実発表のみ） */
     const demoParam = '';
@@ -21,6 +34,8 @@ const query = new URLSearchParams(window.location.search);
     const NO_MULTILINGUAL_SCENE = true;
     /** 警報・観測の時刻表示は出さない */
     const NO_TIME_DISPLAY = true;
+    /** 起動時に1回だけ取得する。失敗したときだけ再試行し、成功後は取り直さない */
+    const FETCH_ONCE = true;
     if (NO_CLOCK_SCENE) document.documentElement.classList.add('no-clock-scene');
     if (NO_WBGT_SCENE) document.documentElement.classList.add('no-wbgt-scene');
     if (NO_FORECAST_SCENE) document.documentElement.classList.add('no-forecast-scene');
@@ -1329,7 +1344,7 @@ const query = new URLSearchParams(window.location.search);
     function applyRaWhiteMidX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-white-mid-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function buildHeroMidEntries_(levelKey) {
@@ -1396,7 +1411,7 @@ const query = new URLSearchParams(window.location.search);
     function applyRaHeroMidX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-hero-mid-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function buildHeroChromeTopSeg_(levelKey, kindKey, entries) {
@@ -1496,13 +1511,13 @@ const query = new URLSearchParams(window.location.search);
     function applyRaHeroTopX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-hero-chrome-top-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function applyRaHeroBotX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-hero-chrome-bot-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function stepHeroChromeBands_(flow) {
@@ -1663,13 +1678,13 @@ const query = new URLSearchParams(window.location.search);
     function applyRaWhiteBandX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-white-header-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function applyRaWhiteFootX_(x) {
         const tx = Math.round(x * 100) / 100;
         document.querySelectorAll('#sceneRainWarn .ra-white-foot-track').forEach(function (t) {
-            t.style.transform = 'translate3d(' + tx + 'px,0,0)';
+            t.style.transform = 'translateX(' + tx + 'px)';
         });
     }
     function stepWhiteFootBand_(flow) {
@@ -2034,6 +2049,7 @@ const query = new URLSearchParams(window.location.search);
         }
     }
     function startLiveWarnPoll_() {
+        if (FETCH_ONCE) return;
         if (liveWarnPollId_) return;
         if (!isProductionLiveWarn_() && PREVIEW_WARN !== 'white' && PREVIEW_WARN !== 'color') return;
         liveWarnPollId_ = setInterval(function () {
@@ -2697,8 +2713,10 @@ const query = new URLSearchParams(window.location.search);
         }
         return best;
     }
+    let jmaWarnFetchedOnce_ = false;
     async function updateRainWarnFromJmaDirect_() {
         if (WBGT_ONLY || NO_JMA_WARN) return;
+        if (FETCH_ONCE && jmaWarnFetchedOnce_) return;
         try {
             const wRes = await fetchWithTimeout_(
                 fetch(jmaWarningDataUrl_(JMA_WARN_AREA), { cache: 'no-store' }),
@@ -2712,6 +2730,7 @@ const query = new URLSearchParams(window.location.search);
             }
             applyRainWarnMeta_(null, warnJson);
             applyRainWarnLiveEntries_(parseJmaActiveWhiteEntries_(warnJson));
+            jmaWarnFetchedOnce_ = true;
             console.log('[警報] 気象庁', rainWhiteQueue.length + '件',
                 rainWhiteQueue.map(function (e) { return e.name || (e.level + '/' + e.kind); }).join('・') || '発表なし');
             consumeBootWarnCatchup_();
@@ -2911,7 +2930,7 @@ const query = new URLSearchParams(window.location.search);
         if (shouldUseWhiteLayout_()) initRainWarnWhiteFootBar_();
         if (!setRainWarn_(i || 0)) return;
         document.querySelectorAll('#sceneRainWarn .ra-track').forEach(function (t) {
-            t.style.transform = 'translate3d(0px,0,0)';
+            t.style.transform = 'translateX(0px)';
         });
         if (shouldUseWhiteLayout_()) {
             applyRaWhiteBandX_(0);
@@ -3544,7 +3563,7 @@ const query = new URLSearchParams(window.location.search);
     }
     function applyScrollX_(el, x) {
         if (!el) return;
-        el.style.transform = 'translate3d(' + scrollPx_(x) + 'px,0,0)';
+        el.style.transform = 'translateX(' + scrollPx_(x) + 'px)';
     }
     function wrapScrollX_(x, lapW) {
         if (!lapW || lapW <= 0) return x;
@@ -4445,6 +4464,21 @@ const query = new URLSearchParams(window.location.search);
     }
     function scheduleDataRefresh() {
         if (dataRefreshTimerId != null) clearTimeout(dataRefreshTimerId);
+        if (FETCH_ONCE) {
+            if (!lastFetchFail) return;
+            console.warn('[Schedule] 取得失敗のため', FETCH_RETRY_MS / 1000, '秒後に再試行');
+            dataRefreshTimerId = setTimeout(async function () {
+                await runScheduledFetch({
+                    jma: true,
+                    moe: !NO_WBGT_SCENE,
+                    nowc: !NO_HEAT_ALERT,
+                    forecast: !NO_FORECAST_SCENE,
+                    labels: ['retry']
+                });
+                scheduleDataRefresh();
+            }, FETCH_RETRY_MS);
+            return;
+        }
         if (lastFetchFail) {
             console.warn('[Schedule] 取得失敗のため', FETCH_RETRY_MS / 1000, '秒後に再試行');
             dataRefreshTimerId = setTimeout(async function() {
@@ -5145,6 +5179,7 @@ const query = new URLSearchParams(window.location.search);
     function isScene2LogoPanel_(p) {
         return !!(p && (p.classList.contains('s2-logo-panel') || p.getAttribute('data-s2') === 'logo'));
     }
+    let scene2CompactHtml_ = '';
     function compactScene2Panels() {
         if (!conveyor) return;
         const weather = Array.from(conveyor.children).filter(function (p) {
@@ -5163,6 +5198,8 @@ const query = new URLSearchParams(window.location.search);
         setWeather.forEach(function (p) { setHtml += p.outerHTML; });
         const logoHtml = scene2LogoPanelHtml_();
         setHtml += logoHtml;
+        if (setHtml === scene2CompactHtml_ && scene2SetWidth > 8) return;
+        scene2CompactHtml_ = setHtml;
         const logoCount = (logoHtml.match(/s2-logo-panel/g) || []).length;
         const setCount = setWeather.length + logoCount;
         conveyor.innerHTML = setHtml;
@@ -5991,7 +6028,7 @@ const query = new URLSearchParams(window.location.search);
     }
     function applyT3TopHaTrackX_(tracks, x) {
         const tx = Math.round(x * 100) / 100;
-        tracks.forEach(function (t) { t.style.transform = 'translate3d(' + tx + 'px,0,0)'; });
+        tracks.forEach(function (t) { t.style.transform = 'translateX(' + tx + 'px)'; });
     }
     function syncT3TopHaScroll_(x) {
         if (!getT3HeatAlertTopForDisplay_()) return;
@@ -6912,14 +6949,16 @@ const query = new URLSearchParams(window.location.search);
             await waitForBootReveal_(reason || 'fallback');
         }
 
-        /* 時計はデータ取得と並行（表示は is-loading 解除後） */
+        /* 時計シーンは出さない。ネットワーク時刻合わせと毎秒更新もしない */
         applySyncedUtcMs(Date.now(), 'boot-local');
-        updateClock();
-        startClockTicker();
-        setInterval(function () {
+        if (!(NO_CLOCK_SCENE && NO_TIME_DISPLAY)) {
+            updateClock();
+            startClockTicker();
+            setInterval(function () {
+                syncTimeFromNetwork().then(function () { updateClock(); }).catch(function () {});
+            }, CLOCK_SYNC_INTERVAL_MS);
             syncTimeFromNetwork().then(function () { updateClock(); }).catch(function () {});
-        }, CLOCK_SYNC_INTERVAL_MS);
-        syncTimeFromNetwork().then(function () { updateClock(); }).catch(function () {});
+        }
 
         try {
             /* 画面は先に出す。気象庁・フォントは裏で読む */
@@ -6934,8 +6973,7 @@ const query = new URLSearchParams(window.location.search);
             bootWarnCatchup_ = true;
             playLiveThenClock_();
             await waitForBootReveal_('shown');
-            updateRainWarnFromJmaDirect_().catch(function (e) { console.warn('[boot] warn', e); });
-            runScheduledFetch({
+            const bootFetch_ = runScheduledFetch({
                 jma: true,
                 moe: needMoe,
                 nowc: needNowc,
@@ -6943,6 +6981,7 @@ const query = new URLSearchParams(window.location.search);
                 labels: ['起動']
             }).then(function (ok) {
                 if (!ok && lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
+                if (!ok) scheduleDataRefresh();
             }).catch(function (e) {
                 console.warn('[boot] fetch', e);
                 if (lastAmedasSnapshot_) applyAmedasSnapshot_(lastAmedasSnapshot_);
@@ -6957,7 +6996,7 @@ const query = new URLSearchParams(window.location.search);
                 s1.classList.remove('active');
                 s1.style.display = 'none';
             }
-            startClockTicker();
+            if (!(NO_CLOCK_SCENE && NO_TIME_DISPLAY)) startClockTicker();
             mainLoopStarted_ = true;
             startLiveWarnPoll_();
             scheduleDataRefresh();
@@ -6970,6 +7009,7 @@ const query = new URLSearchParams(window.location.search);
             if (!appRevealDone_) await waitForBootReveal_('finally');
         }
         document.addEventListener('visibilitychange', function() {
+            if (FETCH_ONCE) return;
             if (document.visibilityState === 'visible') {
                 syncTimeFromNetwork().then(function () { updateClock(); startClockTicker(); }).catch(function () { startClockTicker(); });
                 startBackgroundFetch_({ jma: true, moe: true, nowc: true, forecast: true, labels: ['復帰'] });
