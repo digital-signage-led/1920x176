@@ -5133,7 +5133,7 @@ const query = new URLSearchParams(window.location.search);
         const cfg = window.SIGNAGE_CONFIG || {};
         const src = String(cfg.logoSrc || '').trim();
         if (!src) return '';
-        const alt = cfg.logoAlt || '大正区';
+        const alt = cfg.logoAlt || '安藤ハザマ';
         return '<div class="s2-panel s2-logo-panel" data-s2="logo">'
             + '<div class="s2-body"><img class="s2-logo-face-img" src="' + src
             + '" alt="' + alt + '" decoding="sync"></div></div>';
@@ -6929,7 +6929,6 @@ const query = new URLSearchParams(window.location.search);
             armFirstSceneReveal_();
             bootWarnCatchup_ = true;
             playLiveThenClock_();
-            await waitForBootReveal_('shown');
             updateRainWarnFromJmaDirect_().catch(function (e) { console.warn('[boot] warn', e); });
             runScheduledFetch({
                 jma: true,

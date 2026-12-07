@@ -6921,7 +6921,6 @@ const query = new URLSearchParams(window.location.search);
             armFirstSceneReveal_();
             bootWarnCatchup_ = true;
             playLiveThenClock_();
-            await waitForBootReveal_('shown');
             updateRainWarnFromJmaDirect_().catch(function (e) { console.warn('[boot] warn', e); });
             runScheduledFetch({
                 jma: true,

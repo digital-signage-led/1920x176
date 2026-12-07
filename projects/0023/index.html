@@ -17,6 +17,12 @@
     <script>
 /** デザイン 1920×176。原点(0,0)。全体が欠けず見えるようシェル内で fit */
 (function () {
+    try {
+        fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt', {
+            mode: 'cors',
+            cache: 'no-store'
+        }).catch(function () {});
+    } catch (e) {}
     var q = new URLSearchParams(location.search);
     var STAGE_W = 1920;
     var STAGE_H = 176;
@@ -235,12 +241,21 @@
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
         '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261112e'
+        './assets/signage-main.js?v=20261207i'
     ];
     function loadCss() {
         css.forEach(function (href) {
             var link = document.createElement('link');
             link.rel = 'stylesheet';
+            link.href = href;
+            document.head.appendChild(link);
+        });
+    }
+    function preloadScripts() {
+        js.forEach(function (href) {
+            var link = document.createElement('link');
+            link.rel = 'preload';
+            link.as = 'script';
             link.href = href;
             document.head.appendChild(link);
         });
@@ -270,17 +285,19 @@
         if (canvas && logo) canvas.appendChild(logo);
     }
     function start() {
-        fetch('./assets/signage-extra.html?v=20261112d')
+        loadCss();
+        preloadScripts();
+        var extraP = fetch('./assets/signage-extra.html?v=20261112d')
             .then(function (res) { return res.ok ? res.text() : ''; })
             .then(function (text) { if (text) mountExtra(text); })
-            .catch(function () {})
-            .then(function () {
-                loadCss();
-                loadJs(0);
-            });
+            .catch(function () {});
+        extraP.then(function () { loadJs(0); });
     }
-    if (document.readyState === 'complete') start();
-    else window.addEventListener('load', start);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
 })();
 </script>
 </body>
