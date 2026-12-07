@@ -24,12 +24,12 @@
             overflow: hidden !important;
             overscroll-behavior: none;
             background-color: #000;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
         html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
-        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; font-family: "Segoe UI", "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; }
+        body { margin: 0; padding: 0; background-color: #000; overflow: hidden; font-family: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
         html.no-clock-scene #scene1,
         html.no-wbgt-scene #scene4,
         html.no-forecast-scene #scene5,
@@ -38,7 +38,7 @@
         .demo-badge {
             position: fixed; top: 0; left: 0; z-index: 9999;
             padding: 4px 10px; background: rgba(0,0,0,0.75); color: #fff;
-            font-size: 12px; font-weight: 700; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-size: 12px; font-weight: 700; font-family: "Noto Sans JP", sans-serif;
             border: 1px solid #fff; pointer-events: none;
         }
         html.native-1920 .demo-badge,
@@ -250,7 +250,7 @@
         .panel { width: var(--face-w); height: var(--face-h); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; box-sizing: border-box; flex-shrink: 0; gap: 4px; border: none; outline: none; background: transparent; }
         .panel-clock { padding: 0; gap: 0; justify-content: flex-start; overflow: hidden; }
         .s1-top-bar { width: 100%; height: var(--led-top-bar-h); flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; overflow: hidden; }
-        .s1-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; letter-spacing: 0.42px; }
+        .s1-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; font-family: "Noto Sans JP", sans-serif; letter-spacing: 0.42px; }
         #scene1 .panel-clock .s1-bar-label {
             font-size: 20px;
             line-height: var(--led-top-bar-h);
@@ -279,7 +279,7 @@
             color: #ebebeb;
             line-height: 1;
             font-variant-numeric: tabular-nums;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Inter", sans-serif;
         }
         .clock-hm .clock-h,
         .clock-hm .clock-m {
@@ -366,7 +366,7 @@
         }
         .s1-wbgt-msg, .fc-lv-msg {
             display: inline-flex; flex-direction: row; align-items: center;
-            flex-shrink: 0; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; line-height: 1.15;
+            flex-shrink: 0; font-family: "Noto Sans JP", sans-serif; line-height: 1.15;
         }
         .s1-wbgt-msg-compact, .fc-lv-msg-compact {
             display: block; width: 100%; max-width: 100%;
@@ -377,7 +377,7 @@
         .s2-meta-msg-scroll {
             display: inline-block; white-space: nowrap; line-height: var(--led-foot-bar-h);
             font-size: var(--led-foot-font); font-weight: 700; color: #1a1a1a;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; padding: 0 10px;
+            font-family: "Noto Sans JP", sans-serif; padding: 0 10px;
         }
         .s2-meta-msg-groups {
             display: inline-flex; flex-direction: row; align-items: center;
@@ -424,7 +424,7 @@
         }
         .s1-foot-corp {
             display: inline-flex; flex-direction: row; align-items: center; gap: 2px;
-            color: #1a1a1a; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; white-space: nowrap;
+            color: #1a1a1a; font-family: "Noto Sans JP", sans-serif; white-space: nowrap;
             line-height: 1;
         }
         .s1-foot-corp-name {
@@ -459,7 +459,7 @@
         .s1-foot-co-txt {
             display: inline-block; flex: 0 0 auto; white-space: nowrap; line-height: var(--led-foot-bar-h);
             width: max-content; max-width: 248px; overflow: hidden; text-overflow: clip;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", sans-serif;
             font-weight: 700; font-size: 12px; letter-spacing: 0;
             color: #1a1a1a; box-sizing: border-box; text-align: center;
         }
@@ -480,7 +480,7 @@
         }
         .s1-wbgt-site-label {
             font-size: var(--led-foot-site-font); font-weight: 700; color: #1a1a1a; line-height: var(--led-foot-bar-h);
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", sans-serif;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             max-width: 196px; flex-shrink: 1;
         }
@@ -492,7 +492,7 @@
         #scene2 .s2-top-bar, #scene2 .s2-body { background: transparent; border: none; }
         .s2-panel.s2-strip, .s2-panel-data.s2-strip { padding: 0; gap: 0; }
         .s2-top-bar { width: 100%; height: var(--led-top-bar-h); flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-        .s2-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; text-align: center; line-height: 1.15; padding: 0 2px; max-width: 100%; overflow: hidden; }
+        .s2-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Noto Sans JP", sans-serif; text-align: center; line-height: 1.15; padding: 0 2px; max-width: 100%; overflow: hidden; }
         .s2-panel-compact .s2-bar-label { font-size: 12px; letter-spacing: 0; }
         .s2-body {
             width: 100%; max-width: 128px; height: var(--led-col-body-h); flex-shrink: 0;
@@ -506,29 +506,29 @@
         .s2-stack .s2-dir-text { font-size: 17px; line-height: 1.1; max-width: 116px; }
         .s2-stack .s2-sub-line {
             font-size: 18px; font-weight: 800; color: #ebebeb; line-height: 1;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; max-width: 116px; overflow: hidden;
+            font-family: "Inter", sans-serif; max-width: 116px; overflow: hidden;
             white-space: nowrap; text-align: center;
         }
         .s2-foot { width: 100%; height: var(--led-foot-bar-h); flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0 2px; }
-        .s2-foot .s2-loc { font-size: 15px; font-weight: 700; color: #1a1a1a; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; margin: 0; }
+        .s2-foot .s2-loc { font-size: 15px; font-weight: 700; color: #1a1a1a; font-family: "Noto Sans JP", sans-serif; margin: 0; }
         .s2-zone-top { width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .s2-zone-mid { width: 100%; height: 70px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .s2-zone-bot { width: 100%; height: 30px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .s2-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; padding-top: 15px; }
-        .s2-zone-bot .s2-loc { font-size: 15px; font-weight: 700; color: #ebebeb; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; margin-top: -5px; }
+        .s2-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Noto Sans JP", sans-serif; padding-top: 15px; }
+        .s2-zone-bot .s2-loc { font-size: 15px; font-weight: 700; color: #ebebeb; font-family: "Noto Sans JP", sans-serif; margin-top: -5px; }
         .s2-val {
             display: flex; align-items: baseline; justify-content: center; gap: 2px;
             max-width: 118px; overflow: hidden; white-space: nowrap;
         }
-        .s2-num { font-size: 34px; font-weight: 800; color: #ebebeb; line-height: 1; font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; }
+        .s2-num { font-size: 34px; font-weight: 800; color: #ebebeb; line-height: 1; font-family: "Inter", sans-serif; }
         .s2-dir-text {
             font-size: 20px; font-weight: 800; color: #ebebeb; line-height: 1.15;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; max-width: 116px; overflow: hidden;
+            font-family: "Noto Sans JP", sans-serif; max-width: 116px; overflow: hidden;
             white-space: nowrap; text-align: center; text-overflow: ellipsis;
         }
         #scene2 .s2-dir-text.dir-val { font-size: 30px; line-height: 1; }
         .s2-unit:empty { display: none; }
-        .s2-unit { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; }
+        .s2-unit { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.85); font-family: "Inter", sans-serif; }
         .weather-svg { width: 69px; height: 46px; background: #fff; border-radius: 6px; object-fit: contain; display: block; box-sizing: border-box; }
         .s2-tmaxmin-card {
             display: inline-flex; align-items: baseline; justify-content: center;
@@ -539,13 +539,13 @@
         }
         .s2-tmax-high, .s2-tmax-low {
             font-size: 28px; font-weight: 800; line-height: 1;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Inter", sans-serif;
         }
         .s2-tmax-high { color: #e02020; }
         .s2-tmax-low { color: #2060e0; }
         .s2-tmax-sep, .s2-tmax-unit {
             font-size: 16px; font-weight: 700; color: #1a1a1a;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Inter", sans-serif;
         }
 
         .conveyor-track { display: flex; flex-direction: row; width: 2560px; transition: none; gap: 0; }
@@ -607,7 +607,7 @@
             display: block; max-width: 122px; overflow: hidden;
             white-space: nowrap; line-height: var(--led-foot-bar-h);
             font-size: 18px; font-weight: 700; color: #1a1a1a;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; text-align: center;
+            font-family: "Noto Sans JP", sans-serif; text-align: center;
             letter-spacing: 0;
         }
         #scene2 .s2-bar-label { font-size: 26px; line-height: 1.05; letter-spacing: 0; }
@@ -644,7 +644,7 @@
         }
         .fc-top-bar { width: 100%; height: var(--led-top-bar-h); max-height: var(--led-top-bar-h); flex-shrink: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
         #scene4 .fc-top-bar, #scene4 .fc-body { background: transparent; border: none; position: relative; z-index: 1; }
-        .fc-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; }
+        .fc-bar-label { font-size: 15px; font-weight: 700; color: #ebebeb; letter-spacing: 0.42px; font-family: "Noto Sans JP", sans-serif; }
         #scene4 .fc-bar-label {
             font-size: 20px;
             line-height: 1.05;
@@ -716,10 +716,10 @@
         }
         .fc-wbgt-num {
             font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif; letter-spacing: -0.04em;
+            font-family: "Inter", sans-serif; letter-spacing: -0.04em;
         }
         .fc-wbgt-unit {
-            font-size: 20px; font-weight: 700; font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+            font-size: 20px; font-weight: 700; font-family: "Inter", sans-serif;
             line-height: 1; margin-left: 1px;
         }
         .daily-scene { display: none; overflow: hidden; }
@@ -793,7 +793,7 @@
             font-weight: 700;
             line-height: 1;
             flex-shrink: 0;
-            font-family: "Segoe UI", "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Inter", sans-serif;
             opacity: 0.9;
             color: #ebebeb;
         }
@@ -846,7 +846,7 @@
             display: flex; flex-direction: column; flex-wrap: nowrap; gap: 0;
             box-sizing: border-box; margin: 0; padding: 0;
             background: #fa2900;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, "Hiragino Sans", sans-serif;
         }
         #sceneWarnHero .band-top { height: 48px !important; max-height: 48px !important; min-height: 48px !important; flex: 0 0 48px !important; }
         #sceneWarnHero .band-mid { height: 80px !important; max-height: 80px !important; min-height: 80px !important; flex: 0 0 80px !important; }
@@ -991,7 +991,7 @@
         }
         .t3-scene-top-bar .t3-lv-label {
             font-size: 20px; font-weight: 700; letter-spacing: 0.42px;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; color: #ebebeb;
+            font-family: "Noto Sans JP", sans-serif; color: #ebebeb;
             white-space: nowrap; text-overflow: ellipsis; overflow: hidden;
             max-width: 120px; text-align: center;
         }
@@ -1024,7 +1024,7 @@
         .t3-top-ha-msg {
             display: inline-block; max-width: 120px;
             font-size: 20px; font-weight: 700; letter-spacing: 0.42px;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; white-space: nowrap;
+            font-family: "Noto Sans JP", sans-serif; white-space: nowrap;
             line-height: 1; text-align: center; color: #ebebeb;
         }
         #t3-shell.t3-top-ha-warning .t3-top-ha-msg {
@@ -1096,7 +1096,7 @@
         .t3-l1, .t3-l2 {
             line-height: 1.08; font-weight: 900; white-space: nowrap;
             letter-spacing: 0.3px; text-align: center;
-            font-family: "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Noto Sans JP", "Inter", sans-serif;
             color: #ebebeb; width: 100%; max-width: 248px;
             box-sizing: border-box;
             overflow: visible; flex-shrink: 0;
@@ -1104,7 +1104,7 @@
         }
         /* --- 熱中症アラート（256×128モジュール×2。各256内で同じ文言が追随して流れる） --- */
         #sceneAlert.active { display: block; }
-        .ha-pair { width: 1920px; height: 176px; display: flex; flex-direction: row; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; }
+        .ha-pair { width: 1920px; height: 176px; display: flex; flex-direction: row; font-family: "Noto Sans JP", sans-serif; }
         .ha-unit {
             width: 256px; height: 176px; box-sizing: border-box; flex-shrink: 0;
             display: flex; flex-direction: column; padding: 7px 0; overflow: hidden;
@@ -1140,7 +1140,7 @@
         /* --- 大雨警報（256×128×2・熱中症アラートと同型） --- */
         #sceneRainWarn.active { display: block; z-index: 3; }
         #sceneWarn.active { display: block; z-index: 3; }
-        .ra-pair { width: var(--content-w); height: var(--face-h); display: flex; flex-direction: row; font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif; }
+        .ra-pair { width: var(--content-w); height: var(--face-h); display: flex; flex-direction: row; font-family: "Noto Sans JP", sans-serif; }
         .ra-pair:not(.ra-hero-mode):not(.ra-white-mode) { justify-content: flex-start; }
         .ra-unit {
             width: 256px; height: 176px; box-sizing: border-box; flex-shrink: 0;
@@ -1209,7 +1209,7 @@
         }
         .ra-mark-icon .ra-mark-bang {
             fill: #1a1a1a;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", sans-serif;
             font-size: 12px;
             font-weight: 900;
         }
@@ -1599,7 +1599,7 @@
             overflow: hidden;
             background: #fff9f0;
             position: relative;
-            font-family: "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
         }
         .ra-pair.ra-white-mode::before,
         .ra-pair.ra-white-mode::after {
@@ -1894,7 +1894,7 @@
             flex-direction: column;
             flex-wrap: nowrap;
             background: #fff9f0;
-            font-family: "Yu Gothic UI", Meiryo, sans-serif;
+            font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
         }
         #sceneWarn .hero.is-white .band {
             position: relative;
@@ -2230,7 +2230,7 @@
             line-height: 1;
             white-space: nowrap;
             color: inherit;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", sans-serif;
             font-size: 56px;
         }
         #sceneWarn .warn-tick-name {
@@ -2247,5 +2247,5 @@
             line-height: 1;
             letter-spacing: 0.04em;
             white-space: nowrap;
-            font-family: "Yu Gothic UI", Meiryo, "Hiragino Sans", sans-serif;
+            font-family: "Noto Sans JP", sans-serif;
         }
