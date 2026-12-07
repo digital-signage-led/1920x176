@@ -1,14 +1,19 @@
-/* 本体は requestAnimationFrame を止める。帯はタイマーで動かし続ける */
+/* 本体は requestAnimationFrame を止める。帯用のタイマーは警報15秒の切替タイマーと混ぜない */
 (function (w) {
-    var cancelNative = w.cancelAnimationFrame ? w.cancelAnimationFrame.bind(w) : function () {};
+    var nextId = 1;
+    var timers = {};
     w.requestAnimationFrame = function (fn) {
-        return w.setTimeout(function () {
+        var id = nextId++;
+        timers[id] = w.setTimeout(function () {
+            delete timers[id];
             fn(typeof w.performance !== 'undefined' ? w.performance.now() : Date.now());
         }, 16);
+        return id;
     };
     w.cancelAnimationFrame = function (id) {
-        w.clearTimeout(id);
-        try { cancelNative(id); } catch (e) {}
+        if (!timers[id]) return;
+        w.clearTimeout(timers[id]);
+        delete timers[id];
     };
 })(typeof window !== 'undefined' ? window : global);
 const query = new URLSearchParams(window.location.search);
@@ -1899,9 +1904,6 @@ const query = new URLSearchParams(window.location.search);
         rainWhiteQueue = getLiveWhiteEntriesFrom_(parseJmaActiveWhiteEntries_(warnJson));
         if (warnJson) applyRainWarnMeta_(null, warnJson);
         syncRainWarnActiveForWhite_();
-        if (sceneWarn && sceneWarn.classList.contains('active') && rainWhiteQueue.length) {
-            playWhite(function () {});
-        }
     }
     if (RAIN_WHITE_DESIGN) {
         syncRainWarnActiveForWhite_();
