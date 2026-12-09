@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1920×176 一括管理画面</title>
-  <link rel="stylesheet" href="./admin.css">
+  <link rel="stylesheet" href="./admin.css?v=20261209-fit">
 </head>
 <body>
   <div class="wrap">
@@ -20,7 +20,7 @@
     </header>
 
     <div class="grid">
-      <section class="card">
+      <section class="card card-list">
         <h2>案件一覧</h2>
         <p class="hint">公開URLをコピーしてサイネージ本体に設定してください。次番号: <strong id="nextId">----</strong></p>
         <div class="toolbar">
@@ -44,18 +44,15 @@
         </div>
       </section>
 
-      <section class="card">
+      <section class="card card-create">
         <h2>新規作成</h2>
-        <p class="hint">
-          既存の気象庁テンプレ（0028）を複製し、地点プリセットとロゴだけ差し替えます。<br>
-          「案件を作成して公開URLを発行」で、この画面から公開URLを発行します。
-        </p>
+        <p class="hint">テンプレ（0028）の地点とロゴを差し替えて、この画面から公開URLを発行します。</p>
         <div id="githubConnect">
           <button type="button" class="btn" id="githubConnectBtn">GitHub に接続</button>
-          <p class="hint">初回だけ GitHub の画面でアプリを作り、アカウント digital-signage-led のリポジトリ 1920x176 を選んでインストールしてください。接続情報はこのブラウザにだけ残ります。</p>
+          <p class="hint">初回だけ GitHub でアプリを作り、digital-signage-led の 1920x176 を選んでインストールします。</p>
         </div>
         <form id="createForm">
-          <div class="field">
+          <div class="field field-loc">
             <label for="locationSearch">地点（必須）</label>
             <input id="locationSearch" type="search" placeholder="地点名で絞り込み" autocomplete="off">
             <div id="locationList" class="loc-list" role="listbox" aria-label="地点"></div>
