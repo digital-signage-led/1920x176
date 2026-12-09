@@ -6,6 +6,7 @@
  */
 var fs = require('fs');
 var path = require('path');
+var scaffoldLib = require('./scaffold-lib');
 
 var ROOT = path.join(__dirname, '..');
 var TEMPLATE_ID = '0028';
@@ -207,128 +208,33 @@ function scaffoldProject(options) {
     throw new Error('テンプレ案件がありません: ' + templateId);
   }
 
-  var cityLabel = options.cityLabel || loc.jma.warnCityLabel || loc.label;
-  var customer = String(options.customer || '').trim();
-  var address = options.address || loc.address || '';
-  var name = options.name || [(loc.alertArea || '').replace(/県$|府$|都$/, ''), customer || cityLabel, '（' + cityLabel + '）']
-    .filter(Boolean)
-    .join(' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (loc.alertArea && name.indexOf(loc.alertArea.replace(/[県府県]$/, '')) < 0) {
-    name = (loc.alertArea.replace(/県$|府$/, '') + ' ' + (customer || cityLabel) + '（' + cityLabel + '）').replace(/\s+/g, ' ');
-  }
-  // Prefer readable name: "愛知 鴻池組（名古屋市）" style
-  if (options.name) name = options.name;
-  else {
-    var prefShort = String(loc.alertArea || '').replace(/県$|府$|都$|道$/, '');
-    name = (prefShort ? prefShort + ' ' : '') + (customer || cityLabel) + '（' + cityLabel + '）';
-  }
-
-  var version = options.version || new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  var destDir = path.join(ROOT, 'projects', id);
-  var assetsDir = path.join(destDir, 'assets');
-
-  var logoExt = options.logoExt || '';
-  var logoFileName = '';
-  if (options.logoBuffer && options.logoExt) {
-    logoExt = options.logoExt.replace(/^\./, '').toLowerCase();
-    logoFileName = 'logo.' + logoExt;
-  } else if (options.logoPath) {
-    logoExt = path.extname(options.logoPath).replace(/^\./, '').toLowerCase() || 'png';
-    logoFileName = 'logo.' + logoExt;
-  }
-
-  copyDirFiltered(templateDir, destDir, {
-    'konoike_logo.png': true,
-    'project.json': true,
-    'site-config.js': true
-  });
-
-  // Template copy includes assets/konoike - already skipped file name only at top; ensure removed
-  var leftoverLogo = path.join(assetsDir, 'konoike_logo.png');
-  if (fs.existsSync(leftoverLogo)) fs.unlinkSync(leftoverLogo);
-
-  if (options.logoBuffer && logoFileName) {
-    fs.writeFileSync(path.join(assetsDir, logoFileName), options.logoBuffer);
-  } else if (options.logoPath && logoFileName) {
-    fs.copyFileSync(options.logoPath, path.join(assetsDir, logoFileName));
-  }
-
-  var cfgOpts = {
-    id: id,
-    customer: customer,
-    cityLabel: cityLabel,
-    address: address,
-    location: loc,
-    logoFileName: logoFileName,
-    version: version
+  var logoExt = '';
+  if (options.logoBuffer && options.logoExt) logoExt = String(options.logoExt).replace(/^\./, '');
+  else if (options.logoPath) logoExt = path.extname(options.logoPath).replace(/^\./, '') || 'png';
+  var templateFiles = {
+    'index.html': fs.readFileSync(path.join(templateDir, 'index.html'), 'utf8'),
+    'assets/signage-main.js': fs.readFileSync(path.join(templateDir, 'assets', 'signage-main.js'), 'utf8'),
+    'assets/signage-extra.html': fs.readFileSync(path.join(templateDir, 'assets', 'signage-extra.html'), 'utf8'),
+    'assets/signage-bg.js': fs.readFileSync(path.join(templateDir, 'assets', 'signage-bg.js'), 'utf8'),
+    'assets/signage.css': fs.readFileSync(path.join(templateDir, 'assets', 'signage.css'), 'utf8')
   };
-  fs.writeFileSync(path.join(assetsDir, 'site-config.js'), buildSiteConfig(cfgOpts), 'utf8');
-
-  var projectJson = {
-    id: id,
-    name: name,
-    status: 'active',
-    resolution: '1920x176',
-    customer: customer || undefined,
-    location: address || cityLabel
-  };
-  if (!projectJson.customer) delete projectJson.customer;
-  writeJson(path.join(destDir, 'project.json'), projectJson);
-
-  var indexPath = path.join(destDir, 'index.html');
-  var indexHtml = fs.readFileSync(indexPath, 'utf8');
-  fs.writeFileSync(indexPath, adaptIndexHtml(indexHtml, {
-    id: id,
-    cityLabel: cityLabel,
-    customer: customer,
-    address: address,
-    warnCity: loc.jma.warnCity,
-    version: version
-  }), 'utf8');
-
-  var mainPath = path.join(assetsDir, 'signage-main.js');
-  var mainJs = fs.readFileSync(mainPath, 'utf8');
-  fs.writeFileSync(mainPath, adaptSignageMain(mainJs, {
-    id: id,
-    cityLabel: cityLabel,
-    customer: customer,
-    warnCity: loc.jma.warnCity
-  }), 'utf8');
-
-  var extraPath = path.join(assetsDir, 'signage-extra.html');
-  var extra = fs.readFileSync(extraPath, 'utf8');
-  fs.writeFileSync(extraPath, replaceAll(extra, '名古屋市', cityLabel), 'utf8');
-
-  var noteParts = [
-    address || cityLabel,
-    customer || '',
-    'AMeDAS ' + loc.jma.amedasPoint,
-    '警報 ' + loc.jma.warnCity,
-    logoFileName ? 'ロゴあり' : 'ロゴなし',
-    '管理画面生成'
-  ].filter(Boolean);
-
-  ledger.projects = ledger.projects || [];
-  ledger.projects.push({
-    id: id,
-    name: name,
-    status: 'active',
-    locked: false,
-    path: 'projects/' + id + '/',
-    note: noteParts.join(' / ')
+  var plan = scaffoldLib.planProject(Object.assign({}, options, { id: id, logoExt: logoExt }), locations, ledger, templateFiles);
+  plan.files.forEach(function (file) {
+    var dest = path.join(ROOT, file.path);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, file.text, 'utf8');
   });
-  ledger.nextId = bumpNextId(id);
-  writeJson(ledgerPath, ledger);
-
-  var publicUrl = PUBLIC_BASE + '/projects/' + id + '/';
+  if (plan.logoFileName) {
+    var logoDest = path.join(ROOT, 'projects', plan.id, 'assets', plan.logoFileName);
+    if (options.logoBuffer) fs.writeFileSync(logoDest, options.logoBuffer);
+    else if (options.logoPath) fs.copyFileSync(options.logoPath, logoDest);
+  }
   return {
-    id: id,
-    name: name,
-    path: 'projects/' + id + '/',
-    publicUrl: publicUrl,
-    nextId: ledger.nextId
+    id: plan.id,
+    name: plan.name,
+    path: plan.path,
+    publicUrl: plan.publicUrl,
+    nextId: plan.nextId
   };
 }
 

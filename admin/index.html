@@ -12,8 +12,8 @@
       <div>
         <h1>1920×176 一括管理</h1>
         <p>
-          気象庁ベースのサイネージ案件を一覧し、地点とロゴから新規公開URLを発行します。<br>
-          Cursor を使わず、この画面とローカル管理サーバーで作成できます。
+          気象庁ベースのサイネージ案件を一覧し、地点とロゴから公開URLを発行します。<br>
+          初回だけ GitHub に接続すれば、この画面で最後まで作成できます。
         </p>
       </div>
       <div class="badge" id="modeBadge">接続確認中…</div>
@@ -48,8 +48,12 @@
         <h2>新規作成</h2>
         <p class="hint">
           既存の気象庁テンプレ（0028）を複製し、地点プリセットとロゴだけ差し替えます。<br>
-          「案件を作成して公開URLを発行」で GitHub Pages の公開URLまで発行します。
+          「案件を作成して公開URLを発行」で、この画面から公開URLを発行します。
         </p>
+        <div id="githubConnect">
+          <button type="button" class="btn" id="githubConnectBtn">GitHub に接続</button>
+          <p class="hint">初回だけ GitHub の画面でアプリを作り、アカウント digital-signage-led のリポジトリ 1920x176 を選んでインストールしてください。接続情報はこのブラウザにだけ残ります。</p>
+        </div>
         <form id="createForm">
           <div class="field">
             <label for="locationSearch">地点（必須）</label>
@@ -86,13 +90,11 @@
         <details class="details">
           <summary>使い方（Cursor なし運用）</summary>
           <ol style="margin:10px 0 0;padding-left:1.2em;color:#93a0b0;font-size:13px;line-height:1.6">
-            <li>リポジトリで <code>node scripts/admin-server.js</code> を起動</li>
-            <li><code>http://127.0.0.1:8787/admin/</code> を開く</li>
+            <li>このページで「GitHub に接続」を押し、GitHub の画面で作成とインストールを終える</li>
             <li>地点を選び、必要ならロゴをアップロードして「案件を作成して公開URLを発行」</li>
             <li>画面に出た公開URLをサイネージ本体に設定</li>
           </ol>
           <p style="margin:10px 0 0;color:#93a0b0;font-size:13px;line-height:1.6">
-            GitHub Pages の管理画面（このURL）でも一覧とURLコピーは使えます。<br>
             地点プリセットに無い市町村は、先に <code>shared/data/locations.json</code> へ追加してください。
           </p>
         </details>
@@ -105,6 +107,8 @@
       作成用ローカルURL: <a href="http://127.0.0.1:8787/admin/">http://127.0.0.1:8787/admin/</a>
     </p>
   </div>
+  <script src="../scripts/scaffold-lib.js"></script>
+  <script src="./github-publish.js"></script>
   <script src="./admin.js"></script>
 </body>
 </html>

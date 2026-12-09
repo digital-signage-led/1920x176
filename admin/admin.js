@@ -16,12 +16,31 @@
     return PUBLIC_BASE + '/' + String(p.path || ('projects/' + p.id + '/')).replace(/^\.\//, '');
   }
 
+  function onPages() {
+    return location.hostname.indexOf('github.io') >= 0;
+  }
+
   function setBadge(ok, text) {
     var el = $('modeBadge');
     el.className = 'badge' + (ok ? '' : ' warn');
     el.innerHTML = ok
-      ? '作成モード: <strong>ローカルサーバー接続中</strong>'
-      : '作成モード: <strong>一覧のみ</strong> — ' + text;
+      ? '作成モード: <strong>' + text + '</strong>'
+      : '作成モード: <strong>未接続</strong> — ' + text;
+  }
+
+  function refreshGithubButton() {
+    var btn = $('githubConnectBtn');
+    var box = $('githubConnect');
+    if (!btn || !box) return;
+    if (!onPages()) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    if (window.SignageGithub && SignageGithub.isConnected()) {
+      btn.textContent = 'GitHub 接続済み';
+      btn.disabled = true;
+    }
   }
 
   function showMsg(type, html) {
@@ -47,11 +66,11 @@
       var meta = await fetchJson(LOCAL_API + '/api/meta');
       state.canCreateLocal = !!(meta && meta.canCreate);
       if (meta.publicBase) PUBLIC_BASE = meta.publicBase;
-      setBadge(true);
+      if (!onPages()) setBadge(true, 'ローカルサーバー接続中');
       return true;
     } catch (e) {
       state.canCreateLocal = false;
-      setBadge(false, '新規作成は <code>node scripts/admin-server.js</code> を起動');
+      if (!onPages()) setBadge(false, 'ローカル管理サーバーが止まっています');
       return false;
     }
   }
@@ -155,15 +174,20 @@
   async function createProject(ev) {
     ev.preventDefault();
     clearMsg();
-    if (!state.canCreateLocal) {
-      showMsg('err', '新規作成にはローカル管理サーバーが必要です。<br><code>node scripts/admin-server.js</code> を起動してから、このページを <code>http://127.0.0.1:8787/admin/</code> で開いてください。');
-      return;
-    }
     var location = $('location').value;
     var customer = $('customer').value.trim();
     var name = $('name').value.trim();
+    var btn = $('createBtn');
     if (!location) {
       showMsg('err', '地点を選択してください。');
+      return;
+    }
+    if (onPages()) {
+      await createOnGitHub(btn, location, customer, name);
+      return;
+    }
+    if (!state.canCreateLocal) {
+      showMsg('err', 'この画面は <a href="https://digital-signage-led.github.io/1920x176/admin/">公開の管理画面</a> で新規作成します。');
       return;
     }
     var fd = new FormData();
@@ -172,7 +196,6 @@
     fd.append('name', name);
     if (state.logoFile) fd.append('logo', state.logoFile, state.logoFile.name);
 
-    var btn = $('createBtn');
     btn.disabled = true;
     btn.textContent = '公開URLを発行中…';
     try {
@@ -191,6 +214,46 @@
       $('logoInput').value = '';
       onLogoSelected(null);
       await loadData();
+    } catch (err) {
+      showMsg('err', escapeHtml(err.message || String(err)));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '案件を作成して公開URLを発行';
+    }
+  }
+
+  async function createOnGitHub(btn, location, customer, name) {
+    if (!window.SignageGithub || !SignageGithub.isConnected()) {
+      showMsg('err', '最初に「GitHub に接続」を押してください。GitHub の画面で作成し、リポジトリ 1920x176 をインストールすると、この画面で公開URLを発行できます。');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '公開URLを発行中…';
+    try {
+      var plan = await SignageGithub.publish({
+        location: location,
+        customer: customer,
+        name: name,
+        logoFile: state.logoFile
+      });
+      showMsg('ok',
+        '公開URLを発行しました: <strong>' + escapeHtml(plan.id) + ' ' + escapeHtml(plan.name) + '</strong><br>' +
+        '<a href="' + escapeHtml(plan.publicUrl) + '" target="_blank" rel="noopener">' + escapeHtml(plan.publicUrl) + '</a><br>' +
+        'GitHub Pages に出るまで数十秒かかることがあります。'
+      );
+      $('customer').value = '';
+      $('name').value = '';
+      $('logoInput').value = '';
+      onLogoSelected(null);
+      state.projects.push({
+        id: plan.id,
+        name: plan.name,
+        path: plan.path,
+        status: 'active',
+        note: '管理画面から発行'
+      });
+      $('nextId').textContent = plan.nextId || '----';
+      renderProjects($('search').value || '');
     } catch (err) {
       showMsg('err', escapeHtml(err.message || String(err)));
     } finally {
@@ -239,16 +302,41 @@
     $('reloadBtn').addEventListener('click', function () {
       boot();
     });
+    var connectBtn = $('githubConnectBtn');
+    if (connectBtn) connectBtn.addEventListener('click', function () {
+      if (window.SignageGithub) SignageGithub.connect();
+    });
   }
 
   async function boot() {
     clearMsg();
+    refreshGithubButton();
+    try {
+      if (window.SignageGithub) {
+        var redirected = await SignageGithub.handleRedirect();
+        if (redirected === 'install') return;
+      }
+    } catch (err) {
+      showMsg('err', escapeHtml(err.message || String(err)));
+    }
+    refreshGithubButton();
+    if (onPages()) {
+      setBadge(window.SignageGithub && SignageGithub.isConnected(), window.SignageGithub && SignageGithub.isConnected()
+        ? 'GitHub 接続済み'
+        : '「GitHub に接続」を押してください');
+    }
     await detectLocalApi();
     try {
       await loadData();
-      showMsg('info', state.canCreateLocal
-        ? 'ローカルサーバーに接続しました。地点とロゴを入れて作成すると、公開URLを発行します。'
-        : 'GitHub Pages 上では一覧とURLコピーが使えます。新規作成はローカル管理サーバーから行います。');
+      if (!onPages()) {
+        showMsg('info', state.canCreateLocal
+          ? 'ローカルサーバーに接続しました。地点とロゴを入れて作成すると、公開URLを発行します。'
+          : '新規作成は公開の管理画面で行います。');
+      } else if (window.SignageGithub && SignageGithub.isConnected()) {
+        showMsg('info', 'GitHub に接続済みです。地点とロゴを入れて公開URLを発行できます。');
+      } else {
+        showMsg('info', '最初に「GitHub に接続」を押してください。そのあと、この画面で公開URLを発行できます。');
+      }
     } catch (err) {
       showMsg('err', 'データ読み込みに失敗: ' + escapeHtml(err.message || String(err)));
     }
