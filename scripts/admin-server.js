@@ -11,6 +11,7 @@
 var http = require('http');
 var fs = require('fs');
 var path = require('path');
+var childProcess = require('child_process');
 var { scaffoldProject, PUBLIC_BASE, ROOT } = require('./scaffold-project');
 
 var PORT = Number(process.env.PORT || 8787);
@@ -99,6 +100,69 @@ function parseMultipart(buffer, boundary) {
   return parts;
 }
 
+function git(args, extraEnv) {
+  return childProcess.execFileSync('git', args, {
+    cwd: ROOT,
+    encoding: 'utf8',
+    windowsHide: true,
+    env: Object.assign({}, process.env, extraEnv || {})
+  });
+}
+
+function authorEnv() {
+  var env = {};
+  try {
+    var ident = git(['log', '-1', '--format=%an%x09%ae']).trim().split('\t');
+    if (ident[0] && ident[1]) {
+      env.GIT_AUTHOR_NAME = ident[0];
+      env.GIT_AUTHOR_EMAIL = ident[1];
+      env.GIT_COMMITTER_NAME = ident[0];
+      env.GIT_COMMITTER_EMAIL = ident[1];
+    }
+  } catch (e) {}
+  return env;
+}
+
+/** 新しい案件フォルダと台帳のその1件だけを commit して push する */
+function publishProject(id) {
+  if (!/^\d{4}$/.test(id) || id === '0001' || id === '0002') {
+    throw new Error('この番号は公開できません: ' + id);
+  }
+  var ledgerRel = 'shared/data/projects.json';
+  var ledgerAbs = path.join(ROOT, ledgerRel);
+  var backup = fs.readFileSync(ledgerAbs, 'utf8');
+  var head = JSON.parse(git(['show', 'HEAD:' + ledgerRel]));
+  var work = JSON.parse(backup);
+  var entry = (work.projects || []).find(function (p) { return p.id === id; });
+  if (!entry) throw new Error('台帳に ' + id + ' がありません');
+  if (!(head.projects || []).some(function (p) { return p.id === id; })) {
+    head.projects = head.projects || [];
+    head.projects.push(entry);
+  }
+  head.nextId = work.nextId;
+  var publishBody = JSON.stringify(head, null, 2) + '\n';
+  fs.writeFileSync(ledgerAbs, publishBody, 'utf8');
+  var staged = ['projects/' + id, ledgerRel];
+  var before = git(['rev-parse', 'HEAD']).trim();
+  var committed = false;
+  try {
+    git(['add', '--'].concat(staged));
+    git(['commit', '-m', 'Add project ' + id + ' so the admin can issue its public signage URL.', '--only', '--'].concat(staged), authorEnv());
+    committed = git(['rev-parse', 'HEAD']).trim() !== before;
+    git(['push', 'origin', 'HEAD']);
+  } catch (err) {
+    if (!committed) {
+      try { git(['restore', '--staged', '--'].concat(staged)); } catch (e) {}
+    }
+    var detail = err.stderr || err.stdout || err.message || String(err);
+    throw new Error(String(detail).trim() || '公開に失敗しました');
+  } finally {
+    if (fs.readFileSync(ledgerAbs, 'utf8') !== backup) {
+      fs.writeFileSync(ledgerAbs, backup, 'utf8');
+    }
+  }
+}
+
 function handleCreate(req, res) {
   readBody(req).then(function (buf) {
     var ctype = String(req.headers['content-type'] || '');
@@ -134,6 +198,13 @@ function handleCreate(req, res) {
       opts.logoExt = ext;
     }
     var result = scaffoldProject(opts);
+    try {
+      publishProject(result.id);
+      result.published = true;
+    } catch (err) {
+      result.published = false;
+      result.publishError = String(err.message || err);
+    }
     sendJson(res, 200, { ok: true, project: result });
   }).catch(function (err) {
     sendJson(res, 500, { ok: false, error: String(err.message || err) });

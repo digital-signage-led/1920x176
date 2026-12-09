@@ -174,16 +174,17 @@
 
     var btn = $('createBtn');
     btn.disabled = true;
-    btn.textContent = '作成中…';
+    btn.textContent = '公開URLを発行中…';
     try {
       var res = await fetch(LOCAL_API + '/api/create', { method: 'POST', body: fd });
       var data = await res.json();
       if (!res.ok || !data.ok) throw new Error((data && data.error) || '作成に失敗しました');
       var p = data.project;
+      if (!p.published) throw new Error(p.publishError || '公開URLの発行に失敗しました');
       showMsg('ok',
-        '作成しました: <strong>' + escapeHtml(p.id) + ' ' + escapeHtml(p.name) + '</strong><br>' +
-        '公開URL: <a href="' + escapeHtml(p.publicUrl) + '" target="_blank" rel="noopener">' + escapeHtml(p.publicUrl) + '</a><br>' +
-        '反映するには <code>git add / commit / push</code> してください。'
+        '公開URLを発行しました: <strong>' + escapeHtml(p.id) + ' ' + escapeHtml(p.name) + '</strong><br>' +
+        '<a href="' + escapeHtml(p.publicUrl) + '" target="_blank" rel="noopener">' + escapeHtml(p.publicUrl) + '</a><br>' +
+        'GitHub Pages に出るまで数十秒かかることがあります。'
       );
       $('customer').value = '';
       $('name').value = '';
@@ -246,7 +247,7 @@
     try {
       await loadData();
       showMsg('info', state.canCreateLocal
-        ? 'ローカルサーバーに接続しました。地点とロゴを入れて作成できます。'
+        ? 'ローカルサーバーに接続しました。地点とロゴを入れて作成すると、公開URLを発行します。'
         : 'GitHub Pages 上では一覧とURLコピーが使えます。新規作成はローカル管理サーバーから行います。');
     } catch (err) {
       showMsg('err', 'データ読み込みに失敗: ' + escapeHtml(err.message || String(err)));
