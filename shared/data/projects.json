@@ -1,6 +1,6 @@
 {
   "resolution": "1920x176",
-  "nextId": "0033",
+  "nextId": "0034",
   "projects": [
     {
       "id": "0001",
@@ -257,6 +257,14 @@
       "locked": false,
       "path": "projects/0032/",
       "note": "大阪府枚方市 / 西松建設株式会社 / AMeDAS 62046 / 警報 2721000 / ロゴあり / 管理画面生成"
+    },
+    {
+      "id": "0033",
+      "name": "大阪 大正区（大正区）",
+      "status": "active",
+      "locked": false,
+      "path": "projects/0033/",
+      "note": "大阪府大阪市大正区 / AMeDAS 62078 / 警報 2710000 / ロゴあり / 管理画面生成"
     }
   ]
 }
