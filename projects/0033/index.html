@@ -17,7 +17,7 @@
     <link rel="dns-prefetch" href="https://www.jma.go.jp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=block">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" media="print" onload="this.media='all'">
     <link rel="preload" href="./assets/konoike_logo.png?v=20261130" as="image">
     <title>Signage 15面 1920×176 - 大正区（気象・警報）</title>
     <script>
@@ -271,12 +271,17 @@
             document.head.appendChild(link);
         });
     }
+    var extraReady = Promise.resolve();
     function loadJs(i) {
         if (i >= js.length) return;
-        var s = document.createElement('script');
-        s.src = js[i];
-        s.onload = s.onerror = function () { loadJs(i + 1); };
-        document.body.appendChild(s);
+        var run = function () {
+            var s = document.createElement('script');
+            s.src = js[i];
+            s.onload = s.onerror = function () { loadJs(i + 1); };
+            document.body.appendChild(s);
+        };
+        if (i === js.length - 1) extraReady.then(run);
+        else run();
     }
     function mountExtra(text) {
         var holder = document.createElement('div');
@@ -303,7 +308,8 @@
             .then(function (text) { if (text) mountExtra(text); })
             .catch(function () {});
         /* extra を待ってから本体JS（警告シーンDOMが必要）。先読み済みなので注入は速い */
-        extraP.then(function () { loadJs(0); });
+        extraReady = extraP;
+        loadJs(0);
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

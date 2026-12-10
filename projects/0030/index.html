@@ -17,7 +17,7 @@
     <link rel="dns-prefetch" href="https://www.jma.go.jp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=block">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" media="print" onload="this.media='all'">
     <link rel="preload" href="./assets/logo.jpg?v=20261201d" as="image">
     <title>Signage 15面 1920×176 - 名古屋市 株式会社安藤・間（気象・警報）</title>
     <script>
@@ -263,13 +263,6 @@
 <script>
 /* 高速起動: DOM準備後すぐ開始。CSS/JS先読みと extra 取得を並列 */
 (function () {
-    /* 気象API接続を先に温める */
-    try {
-        fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt', {
-            mode: 'cors',
-            cache: 'no-store'
-        }).catch(function () {});
-    } catch (e) {}
 
     var css = [
         './assets/signage.css?v=20261207g',
@@ -281,8 +274,8 @@
         './assets/signage-bg.js?v=20261112d',
         '../../shared/js/jma-warning-kinds.js?v=20260923',
         '../../shared/js/warning-hero.js?v=20261015-0010-speed',
-        '../../shared/js/jma-weather-icons.js?v=20260923-iconpath',
-        './assets/signage-main.js?v=20261207g'
+        '../../shared/js/jma-weather-icons.js?v=20261207-iconcache',
+        './assets/signage-main.js?v=20261207n'
     ];
     function loadCss() {
         css.forEach(function (href) {
@@ -301,12 +294,17 @@
             document.head.appendChild(link);
         });
     }
+    var extraReady = Promise.resolve();
     function loadJs(i) {
         if (i >= js.length) return;
-        var s = document.createElement('script');
-        s.src = js[i];
-        s.onload = s.onerror = function () { loadJs(i + 1); };
-        document.body.appendChild(s);
+        var run = function () {
+            var s = document.createElement('script');
+            s.src = js[i];
+            s.onload = s.onerror = function () { loadJs(i + 1); };
+            document.body.appendChild(s);
+        };
+        if (i === js.length - 1) extraReady.then(run);
+        else run();
     }
     function mountExtra(text) {
         var holder = document.createElement('div');
@@ -333,7 +331,8 @@
             .then(function (text) { if (text) mountExtra(text); })
             .catch(function () {});
         /* extra を待ってから本体JS（警告シーンDOMが必要）。先読み済みなので注入は速い */
-        extraP.then(function () { loadJs(0); });
+        extraReady = extraP;
+        loadJs(0);
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

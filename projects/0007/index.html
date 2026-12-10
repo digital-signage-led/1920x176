@@ -17,12 +17,6 @@
 <script>
 /** デザイン 1920×176。原点(0,0)。全体が欠けず見えるようシェル内で fit */
 (function () {
-    try {
-        fetch('https://www.jma.go.jp/bosai/amedas/data/latest_time.txt', {
-            mode: 'cors',
-            cache: 'no-store'
-        }).catch(function () {});
-    } catch (e) {}
     var q = new URLSearchParams(location.search);
     var STAGE_W = 1920;
     var STAGE_H = 176;
@@ -219,7 +213,7 @@
 <script>
 (function () {
     var css = ["./assets/signage.css?v=20261112f","../../shared/css/white-hero.css?v=20260923","../../shared/css/color-hero.css?v=20260923"];
-    var js = ["./assets/site-config.js?v=20261016-shimizu","./assets/signage-bg.js?v=20261112f","../../shared/js/jma-warning-kinds.js?v=20260923","../../shared/js/warning-hero.js?v=20261015-0010-speed","../../shared/js/jma-weather-icons.js?v=20260923-iconpath","./assets/signage-main.js?v=20261207i"];
+    var js = ["./assets/site-config.js?v=20261016-shimizu","./assets/signage-bg.js?v=20261112f","../../shared/js/jma-warning-kinds.js?v=20260923","../../shared/js/warning-hero.js?v=20261015-0010-speed","../../shared/js/jma-weather-icons.js?v=20261207-iconcache","./assets/signage-main.js?v=20261207m"];
     function loadCss() {
         css.forEach(function (href) {
             var link = document.createElement('link');
@@ -237,12 +231,17 @@
             document.head.appendChild(link);
         });
     }
+    var extraReady = Promise.resolve();
     function loadJs(i) {
         if (i >= js.length) return;
-        var s = document.createElement('script');
-        s.src = js[i];
-        s.onload = s.onerror = function () { loadJs(i + 1); };
-        document.body.appendChild(s);
+        var run = function () {
+            var s = document.createElement('script');
+            s.src = js[i];
+            s.onload = s.onerror = function () { loadJs(i + 1); };
+            document.body.appendChild(s);
+        };
+        if (i === js.length - 1) extraReady.then(run);
+        else run();
     }
     function mountExtra(text) {
         var holder = document.createElement('div');
@@ -268,7 +267,8 @@
             .then(function (res) { return res.ok ? res.text() : ''; })
             .then(function (text) { if (text) mountExtra(text); })
             .catch(function () {});
-        extraP.then(function () { loadJs(0); });
+        extraReady = extraP;
+        loadJs(0);
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);
