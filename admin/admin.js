@@ -224,7 +224,7 @@
 
   async function createOnGitHub(btn, location, customer, name) {
     if (!window.SignageGithub || !SignageGithub.isConnected()) {
-      showMsg('err', '最初に「GitHub に接続」を押してください。GitHub の画面で作成し、リポジトリ 1920x176 をインストールすると、この画面で公開URLを発行できます。');
+      showMsg('err', '最初に「GitHub に接続」を押してください。登録済みのアプリ 1920x176 Admin を、リポジトリ 1920x176 にインストールすると、この画面で公開URLを発行できます。');
       return;
     }
     btn.disabled = true;

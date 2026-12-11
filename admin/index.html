@@ -49,7 +49,7 @@
         <p class="hint">テンプレ（0028）の地点とロゴを差し替えて、この画面から公開URLを発行します。</p>
         <div id="githubConnect">
           <button type="button" class="btn" id="githubConnectBtn">GitHub に接続</button>
-          <p class="hint">初回だけ GitHub でアプリを作り、digital-signage-led の 1920x176 を選んでインストールします。</p>
+          <p class="hint">アプリ「1920x176 Admin」は登録済みです。このボタンは新規作成ではなく、そのアプリのインストール画面を開きます。</p>
         </div>
         <form id="createForm">
           <div class="field field-loc">
@@ -87,7 +87,7 @@
         <details class="details">
           <summary>使い方（Cursor なし運用）</summary>
           <ol style="margin:10px 0 0;padding-left:1.2em;color:#93a0b0;font-size:13px;line-height:1.6">
-            <li>このページで「GitHub に接続」を押し、GitHub の画面で作成とインストールを終える</li>
+            <li>このページで「GitHub に接続」を押し、登録済みの「1920x176 Admin」を 1920x176 にインストールする</li>
             <li>地点を選び、必要ならロゴをアップロードして「案件を作成して公開URLを発行」</li>
             <li>画面に出た公開URLをサイネージ本体に設定</li>
           </ol>
@@ -105,7 +105,7 @@
     </p>
   </div>
   <script src="../scripts/scaffold-lib.js"></script>
-  <script src="./github-publish.js?v=20261211-appname"></script>
-  <script src="./admin.js"></script>
+  <script src="./github-publish.js?v=20261211-existing"></script>
+  <script src="./admin.js?v=20261211-existing"></script>
 </body>
 </html>

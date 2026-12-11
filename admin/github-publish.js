@@ -11,6 +11,7 @@
   var STORE_KEY = 'signageAdminGithubApp';
   var STATE_KEY = 'signageAdminGithubState';
   var ADMIN_URL = 'https://digital-signage-led.github.io/1920x176/admin/';
+  var APP_SLUG = '1920x176-admin';
   var TEMPLATE_FILES = [
     'index.html',
     'assets/signage-main.js',
@@ -146,26 +147,13 @@
   function connect() {
     var state = String(Math.random()).slice(2) + String(Date.now());
     sessionStorage.setItem(STATE_KEY, state);
-    var suffix = Date.now().toString(36).slice(-6);
-    var manifest = {
-      name: '1920x176 Admin ' + suffix,
-      url: ADMIN_URL,
-      redirect_url: ADMIN_URL,
-      setup_url: ADMIN_URL,
-      public: false,
-      default_permissions: { contents: 'write' },
-      request_oauth_on_install: false
-    };
-    var form = document.createElement('form');
-    form.method = 'post';
-    form.action = 'https://github.com/settings/apps/new?state=' + encodeURIComponent(state);
-    var input = document.createElement('input');
-    input.type = 'hidden';
-    input.name = 'manifest';
-    input.value = JSON.stringify(manifest);
-    form.appendChild(input);
-    document.body.appendChild(form);
-    form.submit();
+    if (isConnected()) return;
+    var store = loadStore();
+    if (store && store.pem && store.slug) {
+      location.href = 'https://github.com/apps/' + store.slug + '/installations/new?state=' + encodeURIComponent(state);
+      return;
+    }
+    location.href = 'https://github.com/apps/' + APP_SLUG + '/installations/new?state=' + encodeURIComponent(state);
   }
 
   async function handleRedirect() {
@@ -194,6 +182,10 @@
     }
     if (installationId) {
       var store = loadStore() || {};
+      if (!store.pem) {
+        history.replaceState(null, '', location.pathname);
+        throw new Error('アプリ「1920x176 Admin」は登録済みです。このブラウザには接続情報がありません。最初に接続したブラウザで管理画面を開いてください。');
+      }
       store.installationId = installationId;
       saveStore(store);
       history.replaceState(null, '', location.pathname);
