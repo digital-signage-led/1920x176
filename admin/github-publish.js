@@ -146,8 +146,9 @@
   function connect() {
     var state = String(Math.random()).slice(2) + String(Date.now());
     sessionStorage.setItem(STATE_KEY, state);
+    var suffix = Date.now().toString(36).slice(-6);
     var manifest = {
-      name: '1920x176 Admin',
+      name: '1920x176 Admin ' + suffix,
       url: ADMIN_URL,
       redirect_url: ADMIN_URL,
       setup_url: ADMIN_URL,
