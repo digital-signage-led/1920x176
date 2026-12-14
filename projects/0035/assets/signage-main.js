@@ -168,11 +168,11 @@
     const DEMO_WBGT_BY_LEVEL = [19.0, 22.0, 26.0, 29.0, 32.0];
     let demoLevelPointer = 0;
     const MOE_WBGT_POINT = query.get('moePoint') || (SITE_CFG.moe && SITE_CFG.moe.point) || '51106';
-    const MOE_ALERT_AREA = query.get('alertArea') || (SITE_CFG.moe && SITE_CFG.moe.alertArea) || '大阪府';
+    const MOE_ALERT_AREA = query.get('alertArea') || (SITE_CFG.moe && SITE_CFG.moe.alertArea) || '愛知県';
     function getSiteLocationLabel_() {
         return (SITE_CFG.site && SITE_CFG.site.locationLabel)
             || (SITE_CFG.jma && SITE_CFG.jma.forecastLabel)
-            || '門真市'
+            || '名古屋市'
     }
     function applySiteLocationLabels_() {
         const label = getSiteLocationLabel_();
@@ -1008,15 +1008,15 @@
         };
     }
     const JMA_WARN_AREA = query.get('warnArea') || (SITE_CFG.jma && SITE_CFG.jma.warnArea) || '230000';   /* 愛知県 */
-    const JMA_WARN_CITY = query.get('warnCity') || (SITE_CFG.jma && SITE_CFG.jma.warnCity) || '2722300';  /* 門真市 */
+    const JMA_WARN_CITY = query.get('warnCity') || (SITE_CFG.jma && SITE_CFG.jma.warnCity) || '2310000';  /* 名古屋市 */
     const JMA_WARN_CITY_LABELS = {
-        '2722300': '門真市',
+        '2310000': '名古屋市',
         '230000': '愛知県'
     };
     function municipalityLabel_(name, code) {
         const n = String(name || '').trim();
         const c = String(code || '');
-        if (c === '2722300' || n.indexOf('門真') >= 0) return '門真市';
+        if (c === '2310000' || n.indexOf('名古屋') >= 0) return '名古屋市';
         const city = n.match(/^(.*?市)/);
         if (city && (/区/.test(n) || /市.+区/.test(n))) {
             const ku = n.match(/([^市]+区)$/);
@@ -1026,7 +1026,7 @@
         if (/[市町村]$/.test(n) && n.indexOf('県') < 0) return n;
         return JMA_WARN_CITY_LABELS[c]
             || (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel)
-            || '門真市'
+            || '名古屋市'
     }
     function getJmaWarnPlaceLabel_() {
         return municipalityLabel_(rainWarnMeta.cityName, JMA_WARN_CITY);
@@ -1117,7 +1117,7 @@
             areaTypes: [{ areas: areas }]
         };
     }
-    /** 門真市だけを使う。親地域と混ぜない＝解除後に残らない */
+    /** 名古屋市だけを使う。親地域と混ぜない＝解除後に残らない */
     function jmaWarnAreasForPreferredCode_(warnJson) {
         if (!warnJson || !warnJson.areaTypes) return [];
         const codes = jmaWarnMatchCodes_();
@@ -1134,7 +1134,7 @@
         return [];
     }
     let rainWarnMeta = {
-        cityName: (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel) || '門真市',
+        cityName: (SITE_CFG.jma && SITE_CFG.jma.warnCityLabel) || '名古屋市',
         issuedAt: '',
         updatedAt: ''
     };
@@ -2391,7 +2391,7 @@
     }
     function fillWhiteMidChips_(track, items) {
         whiteClearTrack_(track);
-        const placeName = getJmaWarnPlaceLabel_() || '門真市'
+        const placeName = getJmaWarnPlaceLabel_() || '名古屋市'
         const byKey = {};
         const rows = [];
         (items || []).forEach(function (item) {
@@ -5532,7 +5532,7 @@
         const banner = getS1FootBannerSrc_();
         if (banner) {
             slots.push('<div class="s1-wbgt-slot s1-wbgt-site-slot"><img class="s1-wbgt-banner" src="'
-                + escapeS1Html(banner) + '" alt="門真市" decoding="async"></div>');
+                + escapeS1Html(banner) + '" alt="名古屋市" decoding="async"></div>');
         }
         const name = String(getS1SiteFootName_() || '').trim();
         if (name) {
