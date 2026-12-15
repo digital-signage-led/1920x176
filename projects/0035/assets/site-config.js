@@ -1,9 +1,9 @@
 /**
- * 現場設定（愛知県名古屋市 / 0035 日本国土開発株式会社）
+ * 現場設定（愛知県西尾市クリーンセンター / 0035 日本国土開発株式会社）
  * 気象観測＋警報。1920×176。
- * 雨・気温・湿度・風・気圧は名古屋（51106）。欠測時は大府（51216）で補完。
+ * 一色（51271）は西尾市内の雨だけの地点。雨は一色、気温・湿度・風・気圧は名古屋（51106）。
  * 予報の天気は愛知県西部（230010）。週間の最高気温は名古屋（51106）。
- * WBGT は環境省の名古屋（51106）。警報は名古屋市（2310000）。
+ * WBGT は環境省の名古屋（51106）。警報は西尾市（2321300）。
  * 0010三菱重工・0028鴻池組・0029・0030とは別案件。
  */
 (function (global) {
@@ -13,9 +13,9 @@
     site: {
       customer: "日本国土開発株式会社",
       rental: '',
-      label: "名古屋市",
-      address: "愛知県名古屋市",
-      locationLabel: "名古屋市"
+      label: "西尾市",
+      address: "愛知県西尾市クリーンセンター",
+      locationLabel: "西尾市"
     },
     moe: {
       gasUrl:
@@ -28,17 +28,18 @@
       prefecture: "51"
     },
     jma: {
-      amedasPoint: "51106",
-      amedasSupplementPoint: "51216",
+      amedasPoint: "51271",
+      amedasSupplementPoint: "51106",
       forecastArea: "230000",
       forecastWeatherArea: "230010",
       forecastTempPoint: "51106",
-      forecastLabel: "名古屋市",
+      forecastLabel: "西尾市",
       warnArea: "230000",
-      warnCity: "2310000",
-      warnCityLabel: "名古屋市"
+      warnCity: "2321300",
+      warnCityLabel: "西尾市"
     },
-    geo: { lat: 35.181, lon: 136.906 },
+    /* 西尾市一色（雨雲ナウキャスト用）。雨は一色、その他の観測は名古屋 */
+    geo: { lat: 34.812, lon: 137.028 },
     timeZone: 'Asia/Tokyo',
     refreshMs: 60000,
     footSource: '出典：気象庁・環境省データ'
