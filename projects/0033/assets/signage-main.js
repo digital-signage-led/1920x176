@@ -1,3 +1,48 @@
+/* 横帯は画面更新が止まっても動き続ける。このPCは使わない。 */
+(function () {
+  if (window.__signageRafKeep) return;
+  window.__signageRafKeep = true;
+  var nativeRaf = window.requestAnimationFrame
+    ? window.requestAnimationFrame.bind(window)
+    : function (cb) { return setTimeout(function () { cb(performance.now()); }, 16); };
+  var nativeCancel = window.cancelAnimationFrame
+    ? window.cancelAnimationFrame.bind(window)
+    : function (id) { clearTimeout(id); };
+  var jobs = Object.create(null);
+  var seq = 1;
+  var failStreak = 0;
+  function clearJob(id) {
+    var job = jobs[id];
+    if (!job) return;
+    delete jobs[id];
+    if (job.rafId != null) nativeCancel(job.rafId);
+    if (job.timer != null) clearTimeout(job.timer);
+  }
+  window.requestAnimationFrame = function (cb) {
+    var id = seq++;
+    var job = { fired: false };
+    jobs[id] = job;
+    function run(ts) {
+      if (job.fired) return;
+      job.fired = true;
+      clearJob(id);
+      try {
+        cb(typeof ts === 'number' ? ts : performance.now());
+        failStreak = 0;
+      } catch (err) {
+        failStreak += 1;
+        if (failStreak <= 8) window.requestAnimationFrame(cb);
+      }
+    }
+    job.rafId = nativeRaf(run);
+    job.timer = setTimeout(function () { run(performance.now()); }, 48);
+    return id;
+  };
+  window.cancelAnimationFrame = function (id) {
+    if (jobs[id]) clearJob(id);
+    else nativeCancel(id);
+  };
+})();
 const query = new URLSearchParams(window.location.search);
     /* デモモード・プレビュー警報は使わない（気象庁の実発表のみ） */
     const demoParam = '';
@@ -3535,7 +3580,13 @@ const query = new URLSearchParams(window.location.search);
     const GLOBAL_SCROLL_SPEED_PX = 1.13;
     const DEMO_SCROLL_SPEED_PX = 0.5;
     function getScrollSpeedPx_() {
-        return (DEMO_SIGNAGE && !DEMO_ONLY) ? DEMO_SCROLL_SPEED_PX : GLOBAL_SCROLL_SPEED_PX;
+        var base = (DEMO_SIGNAGE && !DEMO_ONLY) ? DEMO_SCROLL_SPEED_PX : GLOBAL_SCROLL_SPEED_PX;
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (!getScrollSpeedPx_.last) getScrollSpeedPx_.last = now;
+        var dt = (now - getScrollSpeedPx_.last) / 1000;
+        getScrollSpeedPx_.last = now;
+        if (!(dt > 0) || dt > 0.05) dt = 1 / 60;
+        return base * 60 * dt;
     }
     let sceneSlideAnimId = null;
     let sceneSlideGuardId = null;
